@@ -1,0 +1,52 @@
+---
+/**
+ * A legal page (Όροι χρήσης, Πολιτική απορρήτου, Προσβασιμότητα): the page
+ * header, then the text in Prose with an in-page index in the rail when the
+ * text has more than one section. The text comes in the default slot; pass
+ * its headings as `index`.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import { headerPhotos } from '../data/photos';
+import Prose from './Prose.astro';
+import InPageIndex from './InPageIndex.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  index?: { id: string; label: string; depth?: number }[];
+}
+
+const { title, description, index = [] } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <PageHeader title={title} images={headerPhotos.legal} />
+
+  <div class="wrap section">
+    <div class="legal">
+      <Prose><slot /></Prose>
+      {index.length > 1 && <InPageIndex items={index} />}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  @media (min-width: 60rem) {
+    .legal {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+    .legal > :global(.page-index) {
+      order: -1;
+    }
+    /* No index: one column, the text starts at the band's left edge. */
+    .legal:not(:has(> :global(.page-index))) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

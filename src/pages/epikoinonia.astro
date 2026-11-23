@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { headerPhotos } from '../data/photos';
+import { site } from '../data/site';
+import SocialLinks from '../components/SocialLinks.astro';
+import RailPhoto from '../components/RailPhoto.astro';
+// Stock photograph; source in assets/images/stock/credits.json.
+import romanAgora from '../../assets/images/stock/roman-agora-athens.jpg';
+
+// No contact form: the association is reached by phone, email or social media.
+---
+
+<Base
+  title="Επικοινωνία"
+  description="Επικοινωνήστε με την ΕΦΑ 21: τηλέφωνο, email, Facebook και Instagram."
+>
+  <PageHeader title="Επικοινωνία" images={headerPhotos.epikoinonia} />
+
+  <div class="wrap section split">
+    <div class="rail sticky">
+      <h2 id="channels-title">Επικοινωνήστε μαζί μας!</h2>
+      <RailPhoto src={romanAgora} shape="landscape" position="35% 55%" />
+    </div>
+    <div class="channels">
+      <ul class="rows" role="list">
+        <li>
+          <a href={site.phoneHref}>
+            <span class="channel-title">{site.phone}</span>
+            <span class="meta">Τηλέφωνο</span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <span class="channel-title">{site.email}</span>
+            <span class="meta">Email</span>
+          </a>
+        </li>
+      </ul>
+      <SocialLinks class="channels-social" />
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* ---------- Direct channels ---------- */
+  .channels li {
+    padding-block: 0;
+  }
+  .channels a {
+    display: grid;
+    align-content: center;
+    gap: 0.15rem 1rem;
+    min-block-size: 4.5rem;
+    padding-block: 0.9rem;
+    text-decoration: none;
+  }
+  .channel-title {
+    font-size: var(--step-2);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    transition: color 0.25s var(--ease);
+  }
+  .channels a:hover .channel-title {
+    color: var(--sky);
+  }
+
+  /* Social icons under the rows: indigo discs on the light band. */
+  .channels :global(.channels-social) {
+    margin-block-start: 1.5rem;
+    --social-bg: var(--indigo);
+    --social-fg: var(--white);
+    --social-hover-bg: var(--navy);
+    --social-hover-fg: var(--white);
+  }
+</style>

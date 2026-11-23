@@ -1,0 +1,150 @@
+---
+/**
+ * In-page index for long pages: a sticky list of fragment links in the aside of
+ * the 7fr / 5fr grid. Shown from 60rem up only (below that the page is one
+ * column, text first). The link of the section being read is marked — natively
+ * with scroll-target-group / :target-current where supported, otherwise by the
+ * small script below, which also keeps aria-current in step in both cases.
+ */
+interface Props {
+  /** Heading of the index; also its accessible name. */
+  label?: string;
+  items: { id: string; label: string; depth?: number }[];
+}
+const { label = 'Σε αυτή τη σελίδα', items } = Astro.props;
+---
+
+<nav class="page-index" aria-labelledby="page-index-title" data-page-index>
+  <h2 id="page-index-title">{label}</h2>
+  <ol role="list">
+    {
+      items.map((item) => (
+        <li class:list={{ sub: (item.depth ?? 2) > 2 }}>
+          <a href={`#${item.id}`}>{item.label}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-page-index]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const mark = (current: Element | null) =>
+      links.forEach((link) => link.setAttribute('aria-current', link === current ? 'true' : 'false'));
+
+    if (CSS.supports('scroll-target-group: auto')) {
+      // The browser tracks the current target; mirror it for assistive technology.
+      const sync = () => mark(nav.querySelector('a:target-current'));
+      sync();
+      document.addEventListener('scrollend', sync);
+    } else {
+      const targets = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+      let queued = false;
+      const sync = () => {
+        queued = false;
+        const line = window.innerHeight * 0.35;
+        let current = -1;
+        targets.forEach((target, i) => {
+          if (target && target.getBoundingClientRect().top <= line) current = i;
+        });
+        mark(links[current] ?? null);
+      };
+      sync();
+      document.addEventListener(
+        'scroll',
+        () => {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(sync);
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>
+
+<style>
+  .page-index {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .page-index {
+      display: block;
+      position: sticky;
+      inset-block-start: var(--sticky-top);
+      /* Never taller than the viewport: scrolls inside itself at short heights. */
+      max-block-size: calc(100svh - 9rem);
+      overflow-y: auto;
+      inline-size: 100%;
+      max-inline-size: 22rem;
+      justify-self: start;
+      scroll-target-group: auto;
+    }
+  }
+  /* Too short to be useful as a sticky box (e.g. 200% zoom): let it scroll away. */
+  @media (min-width: 60rem) and (max-height: 26rem) {
+    .page-index {
+      position: static;
+      max-block-size: none;
+    }
+  }
+
+  h2 {
+    padding-block-end: 0.9rem;
+    border-block-end: 1px solid var(--ink);
+    font-size: var(--step-3);
+    line-height: 1.3;
+    letter-spacing: var(--track);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.55rem 0 0.55rem 0.9rem;
+    border-block-end: 1px solid var(--rule);
+    border-inline-start: 2px solid transparent;
+    color: var(--text);
+    font-size: var(--step-small);
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+  .sub a {
+    padding-inline-start: 1.75rem;
+  }
+  a:hover {
+    color: var(--sky);
+  }
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Current section: white, heavier, with an orange bar (not colour alone). */
+  @supports (scroll-target-group: auto) {
+    a:target-current {
+      border-inline-start-color: var(--orange);
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+  @supports not (scroll-target-group: auto) {
+    a[aria-current='true'] {
+      border-inline-start-color: var(--orange);
+      color: var(--ink);
+      font-weight: 700;
+    }
+  }
+
+  @media (forced-colors: active) {
+    a:is([aria-current='true']) {
+      border-inline-start-color: Highlight;
+    }
+  }
+</style>

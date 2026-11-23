@@ -1,0 +1,281 @@
+---
+/**
+ * v2 header: transparent over the indigo hero, a navy bar once the page has
+ * scrolled. Logo, the top-level links (wide screens), Επικοινωνία as the one
+ * filled action, and a menu button that opens the whole nav tree full screen
+ * (native popover, all widths), as on mnbaq.org.
+ */
+import { Image } from 'astro:assets';
+import { primaryNav, isGroup } from '../../data/nav';
+import logoWhite from '../../../assets/images/brand/logo-white.png';
+
+// Top-level links: a group goes to its first page.
+const top = primaryNav
+  .filter((item) => isGroup(item) || item.href !== '/epikoinonia/')
+  .map((item) => (isGroup(item) ? { label: item.label, href: item.children[0].href } : item));
+const groups = primaryNav.filter(isGroup);
+const singles = primaryNav.filter((item) => !isGroup(item));
+---
+
+<span class="v2-sentinel" aria-hidden="true"></span>
+<header class="v2-header">
+  <div class="bar">
+    <a class="logo" href="/v2/" aria-label="ΕΦΑ 21 — αρχική σελίδα">
+      <Image src={logoWhite} alt="" width={240} height={75} densities={[1, 2]} loading="eager" />
+    </a>
+
+    <nav class="inline" aria-label="Κύρια πλοήγηση">
+      <ul role="list">
+        {top.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="v2-pill v2-pill--accent contact" href="/epikoinonia/">Επικοινωνία</a>
+      <button class="menu-button" type="button" popovertarget="v2-menu" aria-label="Μενού">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" fill="none" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="v2-menu" class="v2-menu" popover aria-label="Μενού">
+  <div class="menu-top">
+    <a class="logo" href="/v2/" aria-label="ΕΦΑ 21 — αρχική σελίδα">
+      <Image src={logoWhite} alt="" width={240} height={75} densities={[1, 2]} loading="lazy" />
+    </a>
+    <button class="menu-button" type="button" popovertarget="v2-menu" popovertargetaction="hide" aria-label="Κλείσιμο μενού">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" fill="none" />
+      </svg>
+    </button>
+  </div>
+  <nav class="menu-grid" aria-label="Όλες οι σελίδες">
+    {
+      groups.map((g) => (
+        <section>
+          <h2 class="v2-caps">{g.label}</h2>
+          <p>{g.description}</p>
+          <ul role="list">
+            {g.children.map((c) => (
+              <li>
+                <a href={c.href}>{c.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <section>
+      <ul role="list" class="singles">
+        {singles.map((s) => <li><a class="v2-caps" href={s.href}>{s.label}</a></li>)}
+      </ul>
+    </section>
+  </nav>
+</div>
+
+<script>
+  // Navy bar once the page has scrolled past the sentinel at the very top.
+  const header = document.querySelector<HTMLElement>('.v2-header');
+  const sentinel = document.querySelector('.v2-sentinel');
+  if (header && sentinel) {
+    new IntersectionObserver(([entry]) => {
+      header.toggleAttribute('data-scrolled', !entry.isIntersecting);
+    }).observe(sentinel);
+  }
+  // No popover support: the button toggles the menu as a plain overlay.
+  if (!HTMLElement.prototype.hasOwnProperty('popover')) {
+    const menu = document.getElementById('v2-menu');
+    document.querySelectorAll('[popovertarget="v2-menu"]').forEach((b) =>
+      b.addEventListener('click', () => menu?.classList.toggle('is-open')),
+    );
+  }
+</script>
+
+<style>
+  .v2-sentinel {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: 1px;
+    block-size: 3rem;
+  }
+  .v2-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--white);
+    transition:
+      background-color 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+  .v2-header[data-scrolled] {
+    background: color-mix(in oklab, var(--navy) 88%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--white) 12%, transparent);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-inline-size: var(--v2-wrap);
+    margin-inline: auto;
+    padding: 1rem var(--gutter);
+    transition: padding 0.35s var(--ease);
+  }
+  .v2-header[data-scrolled] .bar {
+    padding-block: 0.6rem;
+  }
+  .logo {
+    display: block;
+    flex: none;
+  }
+  .logo img {
+    inline-size: auto;
+    block-size: 2.25rem;
+  }
+
+  .inline {
+    display: none;
+    margin-inline-start: auto;
+  }
+  .inline ul {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .inline a {
+    display: block;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--r-pill);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease);
+  }
+  .inline a:hover {
+    background: color-mix(in oklab, var(--white) 14%, transparent);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+  .inline + .actions {
+    margin-inline-start: 0;
+  }
+  @media (min-width: 64rem) {
+    .inline {
+      display: block;
+    }
+  }
+  @media (max-width: 30rem) {
+    .contact {
+      display: none;
+    }
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .menu-button:hover {
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  /* ---------- Full-screen menu ---------- */
+  .v2-menu {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    padding: 0 0 var(--v2-band);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    background: var(--v2-blue);
+    color: var(--white);
+  }
+  .v2-menu:not(:popover-open):not(.is-open) {
+    display: none;
+  }
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-inline-size: var(--v2-wrap);
+    margin-inline: auto;
+    padding: 1rem var(--gutter);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2.5rem var(--gutter);
+    max-inline-size: var(--v2-wrap);
+    margin: clamp(2rem, 1rem + 4vw, 5rem) auto 0;
+    padding-inline: var(--gutter);
+  }
+  .menu-grid section {
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid color-mix(in oklab, var(--white) 35%, transparent);
+  }
+  .menu-grid h2 {
+    color: var(--white);
+    font-size: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
+    line-height: 0.95;
+  }
+  .menu-grid p {
+    margin-block: 0.75rem 1.25rem;
+    color: color-mix(in oklab, var(--white) 78%, transparent);
+    font-size: var(--step-small);
+  }
+  .menu-grid li a {
+    display: block;
+    padding-block: 0.35rem;
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: var(--track);
+    text-decoration: none;
+  }
+  .menu-grid li a:hover {
+    text-decoration: underline;
+  }
+  .menu-grid .singles a {
+    font-size: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
+    line-height: 1.05;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .v2-menu {
+      transition:
+        opacity 0.35s var(--ease),
+        translate 0.45s var(--ease),
+        display 0.45s allow-discrete,
+        overlay 0.45s allow-discrete;
+    }
+    .v2-menu:popover-open {
+      @starting-style {
+        opacity: 0;
+        translate: 0 -1.5rem;
+      }
+    }
+  }
+</style>

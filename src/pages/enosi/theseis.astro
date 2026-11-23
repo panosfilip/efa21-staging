@@ -1,0 +1,193 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import InPageIndex from '../../components/InPageIndex.astro';
+import Icon from '../../components/Icon.astro';
+import sounion from '../../../assets/images/stock/sounion.jpg';
+import lindos from '../../../assets/images/stock/lindos.jpg';
+import delos from '../../../assets/images/stock/delos.jpg';
+
+// Copy set by hand, character for character from content/pages/oi-theseis-mas.md.
+// The source marks its list items with typed underscores ("__", "_"); they are
+// kept in the text and styled as the list markers.
+
+const index = [
+  { id: 'ti-einai', label: 'Τι είναι η ΕΦΑ 21;' },
+  { id: 'stochoi', label: 'Στόχοι - Αιτήματα' },
+  { id: 'peyfa', label: 'Στοχεύουμε σε μία άλλη οπτική λειτουργίας της ΠΕΥΦΑ' },
+  { id: 'oikonomikoi', label: 'Οικονομικοί στόχοι_διαχείρισης εισφορών προς ΠΕΥΦΑ' },
+];
+
+const aims = [
+  'Ενεργοποίηση ψηφιακών μεθόδων επικοινωνίας',
+  'Συνεργασία με πρωτοβάθμια θεσμικά όργανα εκπροσώπησης κλάδου σε επίπεδο έκτακτου προσωπικού με σκοπό την κοινή δράση επί κοινού ενδιαφέροντος ζητημάτων.',
+  'Εξορθολογισμό κόστους λειτουργίας βάσει ετήσιου προϋπολογισμού.',
+  'Σε δραστική περικοπή δαπανών υποστήριξης λειτουργίας Γραμματείας',
+  'Σε εκτέλεση – ενίσχυση της γραμματειακής υποστήριξης από τα εκλεγμένα μέλη του Γενικού Συμβουλίου.',
+  'Σε ενεργοποίηση εθελοντισμού και προσφοράς εργασίας μελών.',
+];
+---
+
+<Base
+  title="Οι θέσεις μας"
+  description="Είναι μια ομάδα εργασίας, για την προώθηση βασικών αιτημάτων του κλάδου της φύλαξης αρχαιοτήτων."
+>
+  <PageHeader
+    title="Οι θέσεις μας"
+    images={[
+      { src: sounion, alt: 'Ο ναός του Ποσειδώνα στο Σούνιο, κάτω από συννεφιασμένο γαλάζιο ουρανό', position: '50% 42%' },
+      { src: lindos, alt: 'Ο ναός της Αθηνάς Λινδίας στην ακρόπολη της Λίνδου, στη Ρόδο', position: '50% 45%' },
+      { src: delos, alt: 'Ο αρχαιολογικός χώρος της Δήλου με τον Κύνθο στο βάθος', position: '50% 50%' },
+    ]}
+  />
+
+  <div class="wrap section">
+    <div class="split">
+      <div class="stack">
+        <section id="ti-einai" tabindex="-1" aria-labelledby="ti-einai-title">
+          <h2 id="ti-einai-title">Τι είναι η ΕΦΑ 21;</h2>
+          <div class="what">
+            <p class="lead"><strong>Η ΕΦΑ 21</strong></p>
+            <p><strong>ΔΕΝ είναι</strong> μία παραδοσιακή συνδικαλιστική παράταξη.</p>
+            <p>
+              <strong>Είναι</strong> μια ομάδα εργασίας, για την προώθηση βασικών αιτημάτων του κλάδου της φύλαξης αρχαιοτήτων.
+            </p>
+            <p>
+              <strong>Τολμά</strong> να έχει όραμα δημιουργίας μιας δημόσιας παραγωγικής σχολής στελεχών τομέα φύλαξης αρχαιοτήτων,
+              όταν κάποιοι απεργάζονται σενάρια ιδιωτικοποιήσεων υπηρεσιών φύλαξης αρχαιοτήτων.
+            </p>
+            <p><strong>Είναι μια ομάδα</strong> εργασίας, που "βλέπει" μια άλλη ΠΕΥΦΑ.</p>
+          </div>
+          <p class="lead acrostic">
+            <strong>Ε</strong>ύστοχη - <strong>Φ</strong>ιλική - <strong>Α</strong>νανεωμένη το 2024<strong>.</strong>
+          </p>
+        </section>
+
+        <section id="stochoi" tabindex="-1" aria-labelledby="stochoi-title">
+          <h2 id="stochoi-title">Στόχοι - Αιτήματα</h2>
+          <div class="pair">
+            <div class="card">
+              <span class="icon-badge"><Icon name="scale" /></span>
+              <h3>Θεσμικά _</h3>
+              <p><em>Υπ’ αριθμό 1!</em> <strong>Απόδοση επαγγελματικών δικαιωμάτων.</strong></p>
+            </div>
+            <div class="card">
+              <span class="icon-badge"><Icon name="coins" /></span>
+              <h3>Οικονομικά _</h3>
+              <p><strong>Ειδικό Μισθολόγιο</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="peyfa" tabindex="-1" aria-labelledby="peyfa-title">
+          <h2 id="peyfa-title">Στοχεύουμε σε μία άλλη οπτική λειτουργίας της ΠΕΥΦΑ</h2>
+          <ul class="rows aims" role="list">
+            {
+              aims.map((aim) => (
+                <li>
+                  <span class="mark">__</span>
+                  <span>{aim}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="oikonomikoi" tabindex="-1" aria-labelledby="oikonomikoi-title">
+          <h2 id="oikonomikoi-title">Οικονομικοί στόχοι_διαχείρισης εισφορών προς ΠΕΥΦΑ</h2>
+          <div class="card fund">
+            <span class="icon-badge"><Icon name="shield" /></span>
+            <p class="fund-lead">
+              <span class="mark">_</span><strong>Διάθεση / επένδυση, του 50% των εισφορών μελών ετησίως</strong> στην:
+            </p>
+            <ul>
+              <li>Δημιουργία αποθεματικού ταμείου μερικής κάλυψης κόστους κινητοποιήσεων.</li>
+              <li>
+                Ομαδική ασφάλιση επί ζητημάτων νομικής κάλυψης μελών για υποθέσεις σχετιζόμενες με την εκτέλεση εργασιακών
+                καθηκόντων.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="proposal">
+          <span class="icon-badge"><Icon name="megaphone" /></span>
+          <p class="lead">Προτείνουμε ανοιχτά και τολμηρά την αναδιοργάνωση του συνδικαλιστικού κινήματος του κλάδου</p>
+          <p class="lead">Την προοδευτική οργάνωση και λειτουργία αυτοτελούς κλαδικής ομοσπονδίας.</p>
+          <p class="lead">Γιατί και μπορούμε και το απαιτούν οι καιροί.</p>
+        </div>
+      </div>
+
+      <InPageIndex items={index} />
+    </div>
+  </div>
+
+</Base>
+
+<style>
+  section:focus {
+    outline: none;
+  }
+
+  /* ---------- What ΕΦΑ 21 is ---------- */
+  .what {
+    display: grid;
+    gap: 0.9rem;
+    max-inline-size: var(--measure);
+  }
+  .acrostic {
+    max-inline-size: none;
+    margin-block-start: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    padding-block-start: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-block-start: 1px solid var(--rule);
+  }
+  .acrostic strong {
+    font-weight: 800;
+  }
+
+  /* ---------- Goals: two groups ---------- */
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--gutter);
+  }
+  .pair .card {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .pair p {
+    font-size: var(--step-3);
+    line-height: 1.4;
+  }
+
+  /* ---------- Aims: rows; the source's typed "__" is the marker ---------- */
+  .mark {
+    color: var(--sky);
+  }
+  .aims li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .fund {
+    display: grid;
+    gap: 1rem;
+  }
+  .fund-lead {
+    font-size: var(--step-3);
+    line-height: 1.4;
+  }
+  .fund-lead .mark {
+    margin-inline-end: 0.35em;
+  }
+
+  /* ---------- Closing proposal ---------- */
+  .proposal {
+    display: grid;
+    gap: 0.75rem;
+    padding-block-start: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    border-block-start: 1px solid var(--ink);
+  }
+</style>

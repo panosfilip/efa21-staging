@@ -1,0 +1,773 @@
+---
+import { Image, Picture } from 'astro:assets';
+import logo from '../../assets/images/brand/logo-white.png';
+import { primaryNav, isGroup } from '../data/nav';
+import { menuPhotos } from '../data/photos';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href;
+const inSection = (hrefs: string[]) => hrefs.some((h) => path.startsWith(h));
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <Image
+        src={logo}
+        alt="ΕΦΑ 21 — Ένωση Φυλάκων Αρχαιοτήτων 2021"
+        widths={[200, 400]}
+        sizes="(min-width: 64rem) 160px, 128px"
+        loading="eager"
+      />
+    </a>
+
+    <nav class="site-nav" aria-label="Κύρια πλοήγηση">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+        <span>Μενού</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto" role="list">
+        <li class="menu-close">
+          <button type="button" popovertarget="site-menu" popovertargetaction="hide">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+            </svg>
+            <span>Κλείσιμο</span>
+          </button>
+        </li>
+        {
+          primaryNav.map((item) =>
+            isGroup(item) ? (
+              <li class="nav-dropdown">
+                <button
+                  class="dropdown-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={item.id}
+                  popovertarget={item.id}
+                  data-current={inSection(item.children.map((c) => c.href)) ? '' : undefined}
+                >
+                  {item.label}
+                  <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12">
+                    <path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                  </svg>
+                </button>
+                <div id={item.id} class="mega">
+                  <div class="mega-inner">
+                    <div class="mega-intro">
+                      <p class="mega-title">{item.label}</p>
+                      <p class="mega-desc">{item.description}</p>
+                    </div>
+                    <ol class="mega-links" role="list">
+                      {item.children.map((child, i) => (
+                        <li>
+                          <a href={child.href} aria-current={isCurrent(child.href) ? 'page' : undefined}>
+                            <span class="mega-num" aria-hidden="true">
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <span class="mega-label">{child.label}</span>
+                            <svg class="mega-arrow" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+                              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                    <div class="mega-photo" aria-hidden="true">
+                      {item.children.map((child, i) => {
+                        const photo = menuPhotos[child.href];
+                        return (
+                          photo && (
+                            <div class:list={['mega-slide', { 'is-active': i === 0 }]}>
+                              <Picture
+                                src={photo.src}
+                                alt=""
+                                formats={['avif', 'webp']}
+                                widths={[400, 800]}
+                                sizes="(min-width: 76rem) 22rem, 30vw"
+                                loading="lazy"
+                                decoding="async"
+                                style={photo.position ? `object-position:${photo.position}` : undefined}
+                              />
+                              <span class="mega-caption">{photo.alt}</span>
+                            </div>
+                          )
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* A full-width bar: clear over the top of the page. As the page scrolls it
+     turns to frosted navy glass, the logo settles a step smaller, and an orange
+     line along the bottom edge fills with reading progress. All of it is tied to
+     the scroll position (scroll-driven animations); where animation-timeline is
+     missing, the script sets .is-scrolled and --progress instead. */
+  .site-header {
+    --glass: color-mix(in oklab, var(--ground) 80%, transparent);
+    --lift: 0 0.75rem 2rem -1rem color-mix(in oklab, black 60%, transparent);
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    border-block-end: 1px solid transparent;
+    background: transparent;
+  }
+
+  /* Reading progress on the bar's bottom stroke. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 2px;
+    background: var(--orange);
+    transform-origin: 0 50%;
+    scale: var(--progress, 0) 1;
+    pointer-events: none;
+  }
+
+  @keyframes header-glass {
+    to {
+      border-color: var(--rule-on-dark);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
+      backdrop-filter: blur(16px) saturate(1.5);
+      box-shadow: var(--lift);
+    }
+  }
+  @keyframes logo-settle {
+    to {
+      scale: 0.84;
+    }
+  }
+  @keyframes header-progress {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header,
+    .site-logo img {
+      animation-timeline: scroll(root block);
+      animation-range: 0 5rem;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    .site-header {
+      animation-name: header-glass;
+    }
+    .site-logo img {
+      animation-name: logo-settle;
+    }
+    .site-header::after {
+      animation: header-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    .site-header {
+      transition:
+        background-color 0.35s var(--ease),
+        border-color 0.35s var(--ease),
+        box-shadow 0.35s var(--ease);
+    }
+    .site-logo img {
+      transition: scale 0.35s var(--ease);
+    }
+    .site-header.is-scrolled {
+      border-color: var(--rule-on-dark);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
+      backdrop-filter: blur(16px) saturate(1.5);
+      box-shadow: var(--lift);
+    }
+    .site-header.is-scrolled .site-logo img {
+      scale: 0.84;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-logo img {
+      animation: none !important;
+      scale: none !important;
+    }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+
+    min-block-size: 4.5rem;
+    /* The same bar on every page, on the inner pages' band column. */
+    padding-inline: var(--band-inline);
+  }
+
+  /* Keep the row's natural width measurable. */
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-logo {
+    display: block;
+    padding-block: 0.5rem;
+  }
+  .site-logo img {
+    inline-size: clamp(8rem, 7rem + 2vw, 10rem);
+    transform-origin: 0 50%;
+  }
+
+  .menu-button {
+    anchor-name: --menu-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    color: var(--navy);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .menu-button:hover {
+    background: var(--lilac);
+  }
+
+  .site-menu a,
+  .dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.95rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: none;
+    color: var(--white);
+    font-size: var(--step-ui);
+    font-weight: 500;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .dropdown-trigger svg {
+    transition: rotate 0.2s var(--ease);
+  }
+  .dropdown-trigger[aria-expanded='true'] svg {
+    rotate: 180deg;
+  }
+
+  /* Current page / section: an underline, not colour alone. */
+  .site-menu a[aria-current='page'],
+  .dropdown-trigger[data-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  .site-menu a:hover,
+  .dropdown-trigger:hover,
+  .dropdown-trigger[aria-expanded='true'] {
+    background: color-mix(in oklab, var(--white) 10%, transparent);
+  }
+
+  /* ---- Narrow: the whole list is a fullscreen popover ---- */
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    /* The close button sits where the menu button was. */
+    padding: 5.75rem var(--band-inline) 2rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 0;
+    background: var(--ground);
+    white-space: normal;
+  }
+
+  .menu-close {
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline-end: var(--band-inline);
+  }
+  .menu-close button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    color: var(--navy);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .menu-close button:hover {
+    background: var(--lilac);
+  }
+
+  /* Larger rows with hairlines in the fullscreen list. */
+  .site-header:not(.is-wide) .site-menu > li:not(.menu-close) {
+    border-block-end: 1px solid var(--rule-on-dark);
+  }
+  .site-header:not(.is-wide) .site-menu > li > a,
+  .site-header:not(.is-wide) .dropdown-trigger {
+    min-block-size: 3.5rem;
+    padding-inline: 0.25rem;
+    border-radius: 0;
+    font-size: 1.125rem;
+  }
+  .site-header:not(.is-wide) .dropdown-trigger {
+    justify-content: space-between;
+  }
+
+  /* No page scroll behind the open menu. */
+  :global(html:has(#site-menu:popover-open)) {
+    overflow: hidden;
+  }
+
+  .site-menu:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu[popover],
+    .mega[popover] {
+      opacity: 0;
+      translate: 0 -0.5rem;
+      transition:
+        opacity 0.2s var(--ease),
+        translate 0.2s var(--ease),
+        display 0.2s,
+        overlay 0.2s;
+      transition-behavior: allow-discrete;
+    }
+    .site-menu:is(:popover-open, .\:popover-open),
+    .mega:is(:popover-open, .\:popover-open) {
+      opacity: 1;
+      translate: 0 0;
+    }
+    @starting-style {
+      .site-menu:is(:popover-open, .\:popover-open),
+      .mega:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+  }
+
+  /* Narrow: each group is a plain disclosure list; the intro and the photo
+     belong to the wide panel only. */
+  .mega {
+    margin: 0;
+    padding: 0 0 0.5rem 0.9rem;
+  }
+  .mega-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mega-links a {
+    font-weight: 400;
+    color: var(--lilac);
+  }
+  .site-header:not(.is-wide) :is(.mega-intro, .mega-photo, .mega-num, .mega-arrow) {
+    display: none;
+  }
+
+  /* ---- Wide: the same list sits inline; submenus float ---- */
+  .site-header.is-wide .menu-button,
+  .site-header.is-wide .menu-close {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    translate: none;
+    white-space: nowrap;
+  }
+  .site-header.is-wide .site-menu::backdrop {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu > li > a,
+  .site-header.is-wide .dropdown-trigger {
+    inline-size: auto;
+  }
+
+  /* The last item, Επικοινωνία, is the bar's one filled action. */
+  .site-header.is-wide .site-menu > li:last-child > a {
+    margin-inline-start: 0.5rem;
+    padding-inline: 1.4rem;
+    background: var(--white);
+    color: var(--navy);
+  }
+  .site-header.is-wide .site-menu > li:last-child > a:hover {
+    background: var(--lilac);
+  }
+
+  /* ---- Wide: each group opens a full-width panel under the bar ----
+     Intro on the left, numbered links in the middle, and a photo card that
+     follows the link under the pointer or focus. Fixed to the bar's bottom
+     edge (--header-h, set by the script), so no anchor positioning is needed. */
+  .site-header.is-wide .mega[popover] {
+    position: fixed;
+    inset: auto;
+    inset-block-start: var(--header-h, 4.5rem);
+    inset-inline: 0;
+    inline-size: auto;
+    max-inline-size: none;
+    height: auto;
+    max-block-size: calc(100dvh - var(--header-h, 4.5rem));
+    margin: 0;
+    padding: 2rem var(--band-inline) 2.25rem;
+    overflow: visible;
+    border: 0;
+    border-block-end: 1px solid var(--rule-on-dark);
+    background: var(--ground);
+    color: var(--text);
+    box-shadow: 0 2rem 3rem -1.5rem color-mix(in oklab, black 70%, transparent);
+    white-space: normal;
+  }
+
+  /* Bridge the gap so the pointer can travel from trigger to panel. */
+  .site-header.is-wide .mega::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 1rem;
+  }
+
+  .site-header.is-wide .mega:not(:is(:popover-open, .\:popover-open)) {
+    display: none;
+  }
+  .site-header.is-wide .mega:is(:popover-open, .\:popover-open) {
+    display: block;
+  }
+
+  /* While a panel is open the bar is solid navy too, so bar and panel read as
+     one sheet even at the top of the page, where the bar is clear. !important
+     beats the scroll-driven animation's fill. */
+  .site-header.is-wide:has(.mega:is(:popover-open, .\:popover-open)) {
+    border-color: var(--rule-on-dark) !important;
+    background: var(--ground) !important;
+  }
+
+  .mega-inner {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.9fr) minmax(16rem, 1.3fr) minmax(14rem, 1fr);
+    gap: var(--split-gap);
+    align-items: start;
+  }
+
+  .mega-title {
+    color: var(--ink);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: var(--track-tight);
+  }
+  .mega-desc {
+    max-inline-size: 30ch;
+    margin-block-start: 0.75rem;
+    color: var(--text);
+    font-size: var(--step-ui);
+    line-height: 1.5;
+  }
+
+  .site-header.is-wide .mega-links {
+    border-block-start: 1px solid var(--rule-on-dark);
+  }
+  .site-header.is-wide .mega-links li {
+    border-block-end: 1px solid var(--rule-on-dark);
+  }
+  .site-header.is-wide .mega-links a {
+    gap: 1rem;
+    min-block-size: 3.25rem;
+    padding: 0.6rem 0.25rem;
+    border-radius: 0;
+    color: var(--ink);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: var(--track);
+  }
+  .site-header.is-wide .mega-links a:hover {
+    background: none;
+  }
+  .mega-num {
+    min-inline-size: 1.5rem;
+    color: var(--sky);
+    font-size: var(--step-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .mega-label {
+    flex: 1;
+  }
+  .mega-arrow {
+    color: var(--orange);
+    opacity: 0;
+    translate: -0.5rem 0;
+    transition:
+      opacity 0.2s var(--ease),
+      translate 0.2s var(--ease);
+  }
+  .mega-links a:is(:hover, :focus-visible, .is-active) .mega-arrow {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .mega-photo {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  .mega-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+  }
+  .mega-slide.is-active {
+    opacity: 1;
+  }
+  .mega-slide :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mega-slide :global(img) {
+      scale: 1.04;
+      transition: scale 0.8s var(--ease);
+    }
+    .mega-slide.is-active :global(img) {
+      scale: 1;
+    }
+  }
+  /* The place, on an eased shade along the card's bottom edge. */
+  .mega-caption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: 2.5rem 1rem 0.85rem;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--navy) 75%, transparent),
+      color-mix(in oklab, var(--navy) 30%, transparent) 55%,
+      transparent
+    );
+    color: var(--white);
+    font-size: var(--step-small);
+    line-height: 1.35;
+  }
+
+  .site-header.is-measuring * {
+    transition: none !important;
+  }
+
+  @media (forced-colors: active) {
+    .site-menu,
+    .mega[popover] {
+      border-color: CanvasText;
+    }
+  }
+</style>
+
+<script>
+  // One navigation tree at every size: a popover when the links do not fit,
+  // an inline row when they do. No breakpoint — the row is measured.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const menu = header?.querySelector<HTMLElement>('.site-menu');
+
+  // Glass bar and reading progress, where CSS scroll timelines are missing.
+  if (header && !CSS.supports('animation-timeline', 'scroll()')) {
+    const root = document.documentElement;
+    const update = () => {
+      header.classList.toggle('is-scrolled', scrollY > 16);
+      const max = root.scrollHeight - innerHeight;
+      header.style.setProperty('--progress', String(max > 0 ? Math.min(1, scrollY / max) : 0));
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  if (header && inner && menu) {
+    const dropdowns = [...header.querySelectorAll<HTMLElement>('.nav-dropdown')].map((li) => ({
+      li,
+      trigger: li.querySelector<HTMLButtonElement>('.dropdown-trigger')!,
+      list: li.querySelector<HTMLElement>('.mega')!,
+      preview: false,
+    }));
+    const canHover = matchMedia('(hover: hover)');
+    let wide: boolean | null = null;
+    let lastWidth = 0;
+
+    const apply = (next: boolean) => {
+      if (next === wide) return;
+      wide = next;
+      const wasOpen = !next && menu.matches(':popover-open');
+      header.classList.toggle('is-wide', next);
+      if (next) menu.removeAttribute('popover');
+      else menu.setAttribute('popover', 'auto');
+      for (const d of dropdowns) {
+        if (next) d.list.setAttribute('popover', 'auto');
+        else d.list.removeAttribute('popover');
+        d.list.hidden = !next;
+        d.trigger.setAttribute('aria-expanded', 'false');
+      }
+      if (wasOpen) menu.showPopover();
+    };
+
+    const measure = () => {
+      // The wide panels hang from the bar's bottom edge.
+      header.style.setProperty('--header-h', `${header.offsetHeight}px`);
+      const width = header.clientWidth;
+      // While collapsed, only re-measure when the header has grown.
+      if (wide === false && width <= lastWidth) return;
+      lastWidth = width;
+      header.classList.add('is-measuring', 'is-wide');
+      const fits = inner.scrollWidth <= inner.clientWidth;
+      if (!fits && wide !== true) header.classList.remove('is-wide');
+      requestAnimationFrame(() => header.classList.remove('is-measuring'));
+      apply(fits);
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    observer.observe(menu);
+    measure();
+
+    for (const d of dropdowns) {
+      // Narrow layout: a plain inline disclosure.
+      d.trigger.addEventListener('click', (event) => {
+        if (wide) {
+          if (d.preview) {
+            // Clicking while hover-previewing pins the submenu open.
+            d.preview = false;
+            event.preventDefault();
+          }
+          return;
+        }
+        const open = d.list.hidden;
+        d.list.hidden = !open;
+        d.trigger.setAttribute('aria-expanded', String(open));
+      });
+
+      // Wide layout: the native popover drives state.
+      d.list.addEventListener('toggle', (event) => {
+        if (!wide) return;
+        const open = (event as ToggleEvent).newState === 'open';
+        d.trigger.setAttribute('aria-expanded', String(open));
+        if (!open) {
+          d.preview = false;
+          show(home);
+        }
+      });
+
+      // The photo card follows the link under the pointer or focus; it goes
+      // back to the current page's link (or the first) when the panel closes.
+      const links = [...d.list.querySelectorAll<HTMLAnchorElement>('.mega-links a')];
+      const slides = [...d.list.querySelectorAll<HTMLElement>('.mega-slide')];
+      const home = Math.max(0, links.findIndex((a) => a.hasAttribute('aria-current')));
+      const show = (index: number) => {
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+        links.forEach((a, i) => a.classList.toggle('is-active', i === index));
+      };
+      show(home);
+      links.forEach((a, i) => {
+        a.addEventListener('pointerenter', () => show(i));
+        a.addEventListener('focus', () => show(i));
+      });
+
+      // Hover preview, forgiving: a short grace period before closing lets the
+      // pointer cross the gap (or cut a corner) between trigger and submenu.
+      let closing = 0;
+      d.li.addEventListener('pointerenter', (event) => {
+        clearTimeout(closing);
+        if (!wide || !canHover.matches || event.pointerType === 'touch') return;
+        if (d.list.matches(':popover-open')) return;
+        d.preview = true;
+        try {
+          d.list.showPopover({ source: d.trigger });
+        } catch {
+          d.list.showPopover();
+        }
+      });
+      d.li.addEventListener('pointerleave', () => {
+        clearTimeout(closing);
+        if (!wide || !d.preview) return;
+        closing = window.setTimeout(() => {
+          if (d.preview && d.list.matches(':popover-open')) d.list.hidePopover();
+          d.preview = false;
+        }, 220);
+      });
+      d.li.addEventListener('focusout', (event) => {
+        const to = event.relatedTarget as Node | null;
+        if (wide && to && !d.li.contains(to) && d.list.matches(':popover-open')) d.list.hidePopover();
+      });
+    }
+  }
+</script>

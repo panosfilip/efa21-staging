@@ -1,0 +1,58 @@
+---
+/**
+ * The site's line icons: one 24px grid, 1.5 stroke, round joins, drawn in
+ * currentColor so the parent sets the colour. Always decorative (aria-hidden);
+ * the text beside an icon carries the meaning. Keep the set small and the
+ * drawings plain — a pictogram, never an illustration.
+ */
+export const ICONS = {
+  // A temple front: the ministry, the state.
+  landmark: 'M3 21h18M4 18h16M5 18v-7m4.67 7v-7m4.66 7v-7M19 18v-7M3 9l9-5 9 5H3Z',
+  // Two people: a committee, members.
+  people:
+    'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6.5 9a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5',
+  // A mortarboard: training, graduates.
+  cap: 'M2 9.5 12 5l10 4.5-10 4.5L2 9.5Zm4 2v4.5c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15',
+  // An hourglass: still waiting.
+  hourglass: 'M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9m10-18c0 5-5 5.5-5 9s5 4 5 9M9 18h6',
+  // A page with lines: a text, a decree.
+  document: 'M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5Zm0 0v5h5M8.5 12.5h7m-7 3.5h7m-7-7h2.5',
+  // Scales: law, rights.
+  scale: 'M12 3v18m-5 0h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7ZM12 3.5a1 1 0 1 0 0 .01',
+  // A shield: guarding, protection.
+  shield: 'M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Zm-3.5 9 2.5 2.5 4.5-5',
+  // A raised flag: positions, aims.
+  flag: 'M5 21V4m0 0h11l-2 4 2 4H5',
+  // A megaphone: announcements, a voice.
+  megaphone: 'M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1Zm3 5 1.5 5M18.5 9.5a3.5 3.5 0 0 1 0 5',
+  // Stacked coins: pay, funds.
+  coins: 'M9 9c3.3 0 6-1.1 6-2.5S12.3 4 9 4 3 5.1 3 6.5 5.7 9 9 9Zm-6-2.5v4C3 11.9 5.7 13 9 13s6-1.1 6-2.5v-4M3 10.5v4C3 15.9 5.7 17 9 17c1 0 2-.1 2.8-.3M15 20c3.3 0 6-1.1 6-2.5S18.3 15 15 15s-6 1.1-6 2.5S11.7 20 15 20Z',
+  // An open book: history, records.
+  book: 'M12 6.5C10.5 5 8 4.5 3.5 4.5v14c4.5 0 7 .5 8.5 2 1.5-1.5 4-2 8.5-2v-14c-4.5 0-7 .5-8.5 2Zm0 0v14',
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  class?: string;
+  size?: number;
+}
+
+const { name, class: className, size = 24 } = Astro.props;
+---
+
+<svg
+  class:list={['icon', className]}
+  aria-hidden="true"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d={ICONS[name]}></path>
+</svg>

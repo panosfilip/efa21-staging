@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import InPageIndex from '../../components/InPageIndex.astro';
+import hephaisteion from '../../../assets/images/stock/hephaisteion.jpg';
+import epidaurus from '../../../assets/images/stock/epidaurus.jpg';
+import tholos from '../../../assets/images/stock/delphi-tholos.jpg';
+
+// Copy set by hand, character for character from content/pages/oi-anthrwpoi-mas.md
+// (typos and spacing included). Each candidate: [name and father's name, service].
+
+const index = [
+  { id: 'syntonistria', label: 'Συντονίστρια' },
+  { id: 'peyfa', label: 'Υποψήφιοι για το Γ.Σ. της ΠΕΥΦΑ 2024' },
+  { id: 'elegktiki', label: 'Υποψήφια για Ελεγκτική Επιτροπή' },
+  { id: 'synedrio', label: 'Υποψήφιοι για το 14ο Συνέδριο της ΠΟΕ.ΥΠ.ΠΟ.' },
+];
+
+const facts = [
+  'Μόνιμη υπάλληλος ΥΠ.ΠΟ.',
+  'Κλάδου ΔΕ Φύλαξης - Πληροφόρησης',
+  'Πτυχιούχος ΙΕΚ με ειδικότητα Φύλακας Μουσείων και Αρχαιολογικών Χώρων',
+  'Πανεπιστημιακή Εκπαίδευση: Πτυχιούχος τμήματος Δημόσιας Διοίκησης Παντείου',
+  'Πτυχιούχος Σπουδών στον Ελληνικό Πολιτισμό ΕΑΠ',
+  'Υπηρετεί επί 21 έτη (2003-2024) στην Εφορεία Αρχαιοτήτων Αθηνών - Ακρόπολη.',
+  'Έχει υπηρετήσει με καθήκοντα Αναπληρωτή Αρχιφύλακα Ακρόπολης 2013-2016 και Αρχιφύλακα Ακρόπολης 2019-2023',
+  'Έχει υπηρετήσει στο μουσείο Κανελλοπούλου και στο Εθνικό Αρχαιολογικό Μουσείο.',
+];
+
+const history = [
+  'Μέλος Γενικού Συμβουλίου ΠΕΥΦΑ 2012-2020 εκλεγμένη κατ’ επανάληψη 2012/2015/2018 με την παράταξη της ΔΑΚΕ ΥΠΠΟ.',
+  'Πρώην Γραμματέας ΔΑΚΕ ΥΠΠΟ 2014-2020',
+  'Αιρετό αναπληρωματικό μέλος Δ΄ Υπηρεσιακού Συμβουλίου ΥΠ.ΠΟ. 2017-2018',
+  'Αιρετό μέλος του Διοικητικού Συμβουλίου, του Συλλόγου Σπουδαστών και Αποφοίτων ΙΕΚ με ειδικότητα Φύλακας Μουσείων και Αρχαιολογικών χώρων.',
+  'Διετέλεσε Αντιπρόεδρος και εν συνεχεία Πρόεδρος του Συλλόγου Σπουδαστών και Αποφοίτων ΙΕΚ με ειδικότητα Φύλακας Μουσείων και Αρχαιολογικών χώρων. 2007-2014.',
+  'Μέλος επιτροπής εργασίας για την αναγνώριση επαγγελματικών δικαιωμάτων πτυχιούχων ΙΕΚ με ειδικότητα Φύλακας Μουσείων και Αρχαιολογικών χώρων 2007-2008',
+];
+
+type Candidate = [name: string, service: string];
+
+const council: Candidate[] = [
+  ['Αδαμοπούλου Άννα του Θεόδωρου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Ασημακοπούλου Δέσποινα του Κωνσταντίνου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Βάσσος Ιωάννης του Ηλία', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Καράμπελα Κρινιώ του Παναγιώτη', 'ΕΦΑ Ηλείας – Αρχαία Ήλιδα'],
+  ['Κατσιώτη Ειρήνη του Νικολάου', 'ΚΕΛΕΣΣ – ΔΜΕΕ'],
+  ['Κοπανά Αικατερίνη του Γεωργίου', 'ΚΕΛΕΣΣ – ΔΜΕΕ'],
+  ['Λινάρδου Ουρανία του Γεωργίου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Μαυρομμάτη Ελευθερία του Γεωργίου', 'ΕΦΑ Σάμου & Ικαρίας'],
+  ['Μπελιά Μαρία του Δημητρίου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Πρέκα Μαρία του Ευαγγέλου', 'ΕΦΑ Κυκλάδων – Θήρα'],
+  ['Πρέκα Μαρία του Πέτρου', 'ΕΦΑ Κυκλάδων – Θήρα'],
+  ['Σιγάλα Άννα του Ιωακείμ', 'ΕΦΑ Κυκλάδων – Θήρα'],
+  ['Τζιβάρα Ευσταθία του Χρήστου', 'ΕΦΑ Ρεθύμνου'],
+  ['Φίλιππας Νικόλαος του Δημητρίου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Φιλιππαίου Ελένη του Αντωνίου', 'ΕΦΑπΑ Ακρόπολη'],
+];
+
+const audit: Candidate[] = [['Καράμπελα Μαρία του Παναγιώτη', 'ΕΦΑ Ηλείας – Κ. Χλεμούτσι']];
+
+const congress: Candidate[] = [
+  ['Αδαμοπούλου Άννα του Θεόδωρου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Ασημακοπούλου Δέσποινα του Κωνστ/ου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Βάσσος Ιωάννης του Ηλία', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Καράμπελα Κρινιώ του Παναγιώτη', 'ΕΦΑ Ηλείας – Αρχαία Ήλιδα'],
+  ['Καράμπελα Μαρία του Παναγιώτη', 'ΕΦΑ Ηλείας – Κ. Χλεμούτσι'],
+  ['Κατσιώτη Ειρήνη του Νικολάου', 'ΚΕΛΕΣΣ – ΔΜΕΕ'],
+  ['Κοπανά Αικατερίνη του Γεωργίου', 'ΚΕΛΕΣΣ – ΔΜΕΕ'],
+  ['Λινάρδου Ουρανία του Γεωργίου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Μαυρομμάτη Ελευθερία του Γεωργίου', 'ΕΦΑ Σάμου & Ικαρίας'],
+  ['Μπελιά Μαρία του Δημητρίου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Πρέκα Μαρία του Ευαγγέλου', 'ΕΦΑ Κυκλάδων – Θήρα'],
+  ['Πρέκα Μαρία του Πέτρου', 'ΕΦΑ Κυκλάδων – Θήρα'],
+  ['Σιγάλα Άννα του Ιωακείμ', 'ΕΦΑ Κυκλάδων – Θήρα'],
+  ['Τζιβάρα Ευσταθία του Χρήστου', 'ΕΦΑ Ρεθύμνου'],
+  ['Φίλιππας Νικόλαος του Δημητρίου', 'ΕΦΑπΑ Ακρόπολη'],
+  ['Φιλιππαίου Ελένη του Αντωνίου', 'ΕΦΑπΑ Ακρόπολη'],
+];
+
+const lists = [
+  { id: 'peyfa', title: 'Υποψήφιοι για το Γ.Σ. της ΠΕΥΦΑ 2024', people: council },
+  { id: 'elegktiki', title: 'Υποψήφια για Ελεγκτική Επιτροπή', people: audit },
+  { id: 'synedrio', title: 'Υποψήφιοι για το 14ο Συνέδριο της ΠΟΕ.ΥΠ.ΠΟ.', people: congress },
+];
+---
+
+<Base
+  title="Οι άνθρωποί μας"
+  description="Συντονίστρια Ομάδας ΕΦΑ 21: Φιλιππαίου Ελένη. Υποψήφιοι για το Γ.Σ. της ΠΕΥΦΑ 2024 και για το 14ο Συνέδριο της ΠΟΕ.ΥΠ.ΠΟ."
+>
+  <PageHeader
+    title="Οι άνθρωποί μας"
+    images={[
+      { src: hephaisteion, alt: 'Ο ναός του Ηφαίστου (Θησείο) στην Αρχαία Αγορά της Αθήνας', position: '50% 45%' },
+      { src: epidaurus, alt: 'Το αρχαίο θέατρο της Επιδαύρου', position: '50% 50%' },
+      { src: tholos, alt: 'Η Θόλος στο ιερό της Αθηνάς Προναίας στους Δελφούς', position: '50% 55%' },
+    ]}
+  />
+
+  <div class="wrap section">
+    <div class="split">
+      <div class="stack">
+        <section id="syntonistria" class="card profile" tabindex="-1" aria-labelledby="syntonistria-title">
+          <h2 id="syntonistria-title">Συντονίστρια Ομάδας ΕΦΑ 21: Φιλιππαίου Ελένη</h2>
+          <div class="profile-grid">
+            <ul class="rows facts" role="list">
+              {facts.map((fact) => <li>{fact}</li>)}
+            </ul>
+            <div class="union">
+              <h3>Συνδικαλιστική Δράση:</h3>
+              <p>Μέλος Γενικού Συμβουλίου ΠΕΥΦΑ επικεφαλής ομάδας ΕΦΑ 21 2021-2024</p>
+              <h3>Ιστορικό συνδικαλιστικής δράσης στο Υπουργείο Πολιτισμού:</h3>
+              <ul>
+                {history.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {
+          lists.map((list) => (
+            <section id={list.id} tabindex="-1" aria-labelledby={`${list.id}-title`}>
+              <h2 id={`${list.id}-title`}>{list.title}</h2>
+              <ol class="people" role="list">
+                {list.people.map(([name, service]) => (
+                  <li>
+                    <span class="person">
+                      <span class="name">{name}</span> <span class="meta">{service}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+
+      <InPageIndex items={index} />
+    </div>
+  </div>
+
+</Base>
+
+<style>
+  section:focus {
+    outline: none;
+  }
+
+  /* ---------- Coordinator: a card of facts beside the union record ---------- */
+  .profile-grid {
+    display: grid;
+    /* Two columns when the card is wide enough for both, otherwise stacked. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+    align-items: start;
+  }
+  .facts li {
+    padding-block: 0.8rem;
+    font-size: var(--step-text);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .union {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .union h3 {
+    font-size: var(--step-3);
+    line-height: 1.3;
+    letter-spacing: var(--track);
+  }
+  .union p + h3 {
+    margin-block-start: 1rem;
+  }
+
+  /* ---------- Candidate lists: numbered rows, two columns when they fit ---------- */
+  .people {
+    columns: 2 19rem;
+    column-gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+    counter-reset: person;
+    border-block-start: 1px solid var(--ink);
+  }
+  .people li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 0.8rem;
+    border-block-end: 1px solid var(--rule);
+    break-inside: avoid;
+    counter-increment: person;
+  }
+  .people li::before {
+    content: counter(person) '.';
+    color: var(--sky);
+    font-size: var(--step-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .person {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .name {
+    color: var(--ink);
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: var(--track);
+  }
+
+</style>

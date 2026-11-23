@@ -1,0 +1,321 @@
+---
+/**
+ * Posts as dated rows — the homepage news list, reusable. Title first, meta
+ * below it (no eyebrows). The whole row is one link. With `covers`, each row
+ * leads with the post's featured image (or the logo placeholder); `layout="grid"`
+ * sets the posts as cards in columns (Ενημέρωση, homepage): image, title,
+ * then a footer with the category tags and the date. Tags go below
+ * the title, never above it (no eyebrows).
+ */
+import { Picture } from 'astro:assets';
+import Icon, { type IconName } from './Icon.astro';
+import { postHref, primaryCategory, postCategories, formatDate, cleanTitle, postCover, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** Heading level of each title; pick the one that follows the section heading. */
+  level?: 'h2' | 'h3';
+  showCategory?: boolean;
+  showExcerpt?: boolean;
+  /** Lead each row with the post's featured image. */
+  covers?: boolean;
+  /** `grid`: image-first tiles in columns (implies covers). */
+  layout?: 'rows' | 'grid';
+  /** A sequence (e.g. a dossier): each row leads with its icon in a disc, the
+   *  discs joined by a line. One icon per post, in order. */
+  steps?: IconName[];
+  /** Shown when the list is empty. */
+  empty?: string;
+}
+
+const {
+  posts,
+  level: Title = 'h3',
+  showCategory = true,
+  showExcerpt = false,
+  covers: coversProp = false,
+  layout = 'rows',
+  steps,
+  empty = 'Δεν υπάρχουν ακόμη δημοσιεύσεις εδώ.',
+} = Astro.props;
+const grid = layout === 'grid';
+const covers = coversProp || grid;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="post-list-empty">{empty}</p>
+  ) : (
+    <ol
+      class:list={[
+        'post-list',
+        { 'post-list--covers': covers && !grid, 'post-list--grid': grid, 'post-list--steps': steps },
+      ]}
+      role="list"
+    >
+      {posts.map((post, i) => {
+        const cover = covers ? postCover(post) : undefined;
+        return (
+        <li>
+          <a href={postHref(post)}>
+            {steps?.[i] && (
+              <span class="icon-badge post-list-step">
+                <Icon name={steps[i]} />
+              </span>
+            )}
+            {cover && (
+              <span class:list={['post-list-cover', { 'is-default': cover.isDefault }]}>
+                <Picture
+                  src={cover.src}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={grid ? [400, 640, 960] : [240, 400, 640]}
+                  sizes={grid ? '(min-width: 76rem) 24rem, (min-width: 60rem) 31vw, (min-width: 36rem) 46vw, 92vw' : '(min-width: 60rem) 14rem, 34vw'}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+            )}
+            {grid ? (
+            <span class="post-card-body">
+              <Title class="post-list-title">{cleanTitle(post.data.title)}</Title>
+              <span class="post-card-row">
+                <span class="post-card-tags">
+                  {postCategories(post).map((label) => <span class="post-card-tag">{label}</span>)}
+                </span>
+              </span>
+              <span class="post-card-foot">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                <svg class="post-card-arrow" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+            </span>
+            ) : (
+            <span class="post-list-text">
+              <Title class="post-list-title">{cleanTitle(post.data.title)}</Title>
+              <span class="post-list-meta">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                {showCategory && `, ${primaryCategory(post)}`}
+              </span>
+              {showExcerpt && post.data.excerpt && <span class="post-list-excerpt">{post.data.excerpt}</span>}
+            </span>
+            )}
+          </a>
+        </li>
+        );
+      })}
+    </ol>
+  )
+}
+
+<style>
+  .post-list {
+    border-block-start: 1px solid var(--ink);
+  }
+  a {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.1rem;
+    border-block-end: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .post-list-text {
+    display: grid;
+    gap: 0.35rem;
+    align-content: center;
+  }
+  .post-list--covers a {
+    grid-template-columns: clamp(6.5rem, 34%, 14rem) minmax(0, 1fr);
+    gap: clamp(1rem, 0.6rem + 1.4vw, 1.75rem);
+    align-items: center;
+  }
+  /* Grid: cards in columns. Image flush on top, then the title, a ruled
+     row of category tags and a footer with the date (an orange bar under it) and an
+     arrow. White on any band, with a hairline edge; hover lifts the card on a
+     navy-tinted shadow. */
+  .post-list--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(1rem, 0.75rem + 0.8vw, 1.5rem);
+    border-block-start: 0;
+  }
+  .post-list--grid li {
+    display: grid;
+  }
+  .post-list--grid a {
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background: var(--white);
+    transition:
+      translate 0.3s var(--ease),
+      box-shadow 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+  .post-list--grid a:is(:hover, :focus-visible) {
+    translate: 0 -0.25rem;
+    border-color: transparent;
+    box-shadow:
+      0 2px 4px color-mix(in oklab, var(--navy) 6%, transparent),
+      0 1.25rem 2.5rem -0.75rem color-mix(in oklab, var(--navy) 26%, transparent);
+  }
+  .post-list-cover {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--navy);
+  }
+  .post-list-cover :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: scale 0.3s var(--ease);
+  }
+  a:hover .post-list-cover :global(img) {
+    scale: 1.04;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a:hover .post-list-cover :global(img) {
+      scale: none;
+    }
+  }
+  .post-list--grid .post-list-cover {
+    border-radius: 0;
+  }
+  .post-card-body {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+  }
+  .post-card-body > * {
+    padding-inline: clamp(1rem, 0.85rem + 0.4vw, 1.25rem);
+  }
+  .post-list--grid .post-list-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    align-self: start;
+    margin-block: 1rem 1.1rem;
+    font-size: var(--step-3);
+    line-height: 1.3;
+  }
+  .post-card-row {
+    display: grid;
+    padding-block: 0.7rem;
+    border-block-start: 1px solid var(--rule);
+    font-size: var(--step-small);
+  }
+  .post-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .post-card-tag {
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-pill);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .post-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.7rem 0.9rem;
+    border-block-start: 1px solid var(--rule);
+    color: var(--text);
+    font-size: var(--step-small);
+  }
+  .post-card-foot time {
+    padding-block-end: 0.4rem;
+    background: linear-gradient(var(--orange), var(--orange)) left bottom / 4.5rem 2px no-repeat;
+  }
+  .post-card-arrow {
+    flex: none;
+    color: var(--ink);
+    transition: translate 0.3s var(--ease);
+  }
+  a:is(:hover, :focus-visible) .post-card-arrow {
+    translate: 0.3rem 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post-list--grid a:is(:hover, :focus-visible),
+    a:is(:hover, :focus-visible) .post-card-arrow {
+      translate: none;
+    }
+  }
+
+  /* Steps: an icon disc on a vertical line that runs through the sequence. */
+  .post-list--steps {
+    border-block-start: 0;
+  }
+  .post-list--steps a {
+    position: relative;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+    align-items: start;
+    padding-block: 0 clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    border-block-end: 0;
+  }
+  .post-list--steps li:not(:last-child) a::before {
+    content: '';
+    position: absolute;
+    inset-block: 3.5rem 0.5rem;
+    inset-inline-start: calc(1.5rem - 0.5px);
+    border-inline-start: 1px solid var(--rule);
+  }
+  .post-list-step {
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  a:is(:hover, :focus-visible) .post-list-step {
+    background: var(--orange);
+    color: var(--navy);
+  }
+  .post-list--steps .post-list-text {
+    padding-block-start: 0.6rem;
+  }
+
+  .post-list-title {
+    color: var(--ink);
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: var(--track);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    transition: color 0.25s var(--ease);
+  }
+  a:hover .post-list-title {
+    color: var(--sky);
+  }
+  .post-list-meta {
+    color: var(--sky);
+    font-size: var(--step-small);
+  }
+  .post-list-excerpt {
+    display: -webkit-box;
+    max-inline-size: var(--measure);
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: var(--step-ui);
+    line-height: 1.55;
+  }
+  .post-list-empty {
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--rule);
+  }
+</style>

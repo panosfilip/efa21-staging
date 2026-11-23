@@ -1,0 +1,62 @@
+---
+/**
+ * A photograph under the heading in a split's rail (the 5fr column), so a
+ * text-heavy band has a picture beside it. Portrait on wide screens, where the
+ * rail is sticky and the photo travels with the heading; a short landscape
+ * crop on small screens, between the heading and the text. Always lazy (it is
+ * below the page header); stock only, see assets/images/stock/credits.json.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  /** Empty for a purely atmospheric picture. */
+  alt?: string;
+  /** CSS object-position, e.g. "50% 30%". */
+  position?: string;
+  /** `portrait` (4:5 on wide screens) beside long text; `landscape` (3:2)
+   *  beside short text, so the rail is not taller than the body. */
+  shape?: 'portrait' | 'landscape';
+}
+
+const { src, alt = '', position, shape = 'portrait' } = Astro.props;
+---
+
+<div class:list={['rail-photo', `rail-photo--${shape}`]}>
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={[480, 720, 960]}
+  sizes="(min-width: 76rem) 26rem, (min-width: 60rem) 34vw, 92vw"
+  loading="lazy"
+  decoding="async"
+  style={position ? `object-position:${position}` : undefined}
+/>
+</div>
+
+<style>
+  .rail-photo :global(img) {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    max-block-size: 18rem;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+  @media (min-width: 60rem) {
+    .rail-photo {
+      margin-block-start: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    }
+    .rail-photo :global(img) {
+      max-inline-size: 26rem;
+      max-block-size: calc(100svh - var(--sticky-top) - 9rem);
+    }
+    .rail-photo--portrait :global(img) {
+      max-inline-size: 24rem;
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

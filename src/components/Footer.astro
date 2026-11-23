@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../../assets/images/brand/logo-white.png';
+import { primaryNav, isGroup } from '../data/nav';
+import { site } from '../data/site';
+import SocialLinks from './SocialLinks.astro';
+
+const groups = primaryNav.filter(isGroup);
+const singles = primaryNav.filter((item) => !isGroup(item));
+const legal = [
+  { label: 'Όροι χρήσης', href: '/oroi-xrisis/' },
+  { label: 'Πολιτική απορρήτου', href: '/politiki-aporritou/' },
+  { label: 'Προσβασιμότητα', href: '/prosvasimotita/' },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="ΕΦΑ 21 — αρχική σελίδα">
+          <Image src={logoWhite} alt="" widths={[176, 352]} sizes="8.5rem" loading="lazy" />
+        </a>
+        <p class="footer-name">{site.fullName}</p>
+      </div>
+      {
+        groups.map((group) => (
+          <nav aria-labelledby={`f-${group.id}`}>
+            <h2 id={`f-${group.id}`}>{group.label}</h2>
+            <ul role="list">
+              {group.children.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+      <nav aria-labelledby="f-more">
+        <h2 id="f-more">Ακόμη</h2>
+        <ul role="list">
+          {
+            singles.map((link) => (
+              <li>
+                <a href={'href' in link ? link.href : '#'}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div>
+        <h2>Επικοινωνία</h2>
+        <ul role="list">
+          <li><a href={site.phoneHref}>Τηλ. {site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+        <SocialLinks class="footer-social" />
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>{site.copyright}</p>
+      <ul role="list" aria-label="Νομικά">
+        {legal.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Compact: brand + link columns in one row, then the legal line. The footer
+     is the one rounded card on every page (.footer-inner), always the deep
+     brand navy; .site-footer is the ground around it, the colour of the last
+     band running on behind the card: white, --paper, or --surface after a
+     .panel or the contact band (so no second navy strip appears). Its
+     copy lines up with the bands' column. */
+  .site-footer {
+    padding: 0 var(--panel-inline) var(--edge);
+    background: var(--white);
+    color: var(--lilac);
+    font-size: var(--step-small);
+  }
+  .footer-inner {
+    padding: clamp(2rem, 1.5rem + 1.5vw, 2.75rem) max(var(--panel-pad), calc((100% - var(--band)) / 2)) 1.25rem;
+    border-radius: var(--r-lg);
+    background: var(--navy);
+  }
+
+  :global(body:has(:is(main, main > article) > .section:last-child:nth-child(even of .section))) .site-footer {
+    background: var(--paper);
+  }
+  :global(
+      body:is(
+          :has(:is(main, main > article) > .panel:last-child),
+          :has(:is(main, main > article) > :last-child > .panel:last-child)
+        )
+    )
+    .site-footer {
+    background: var(--surface);
+  }
+  :global(body:has(main > .contact:last-child)) .site-footer {
+    background: var(--surface);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.75rem 2rem;
+    padding-block-end: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+  @media (min-width: 60rem) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.3fr) repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .footer-brand {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .footer-logo {
+    display: block;
+    inline-size: fit-content;
+  }
+  .footer-logo :global(img) {
+    inline-size: 8.5rem;
+  }
+  .footer-name {
+    max-inline-size: 18ch;
+    color: var(--white);
+    line-height: 1.35;
+  }
+
+  .footer-grid h2 {
+    margin-block-end: 0.5rem;
+    color: var(--white);
+    font-family: var(--font-text);
+    font-size: var(--step-small);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .footer-grid a {
+    display: inline-block;
+    padding-block: 0.2rem;
+    text-decoration: none;
+  }
+  .footer-grid ul a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  .footer-grid :global(.footer-social) {
+    margin-block-start: 0.75rem;
+  }
+
+  /* Subfooter: copyright, then the legal pages. */
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--rule-on-dark);
+  }
+  .footer-legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  .footer-legal a {
+    display: inline-block;
+    padding-block: 0.2rem;
+    text-decoration: none;
+  }
+  .footer-legal a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+</style>

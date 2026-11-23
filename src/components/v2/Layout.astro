@@ -1,0 +1,162 @@
+---
+/**
+ * v2 — page shell for the homepage redesign at /v2/ (after mnbaq.org).
+ * Shares only tokens and base styles (global.css) and data with v1; no v1
+ * components. Kept out of search engines while it is a proposal.
+ */
+import { Font } from 'astro:assets';
+import '../../styles/global.css';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'ΕΦΑ 21 — Ένωση Φυλάκων Αρχαιοτήτων 2021',
+  description = 'Η Ένωση Φυλάκων Αρχαιοτήτων 2021: οραματιζόμαστε, στοχεύουμε, διεκδικούμε για τον κλάδο μας.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="el" class="v2">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2b45d4" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-condensed" preload />
+  </head>
+  <body id="top">
+    <a class="v2-skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  /* v2 vocabulary: large condensed headings in sentence case, small bold
+     capitals for labels and buttons, sharp image corners, pill buttons.
+     Greek capitals drop their accents through text-transform with lang="el". */
+  .v2 {
+    --v2-wrap: 84rem;
+    --v2-h2: clamp(2.5rem, 0.9rem + 5vw, 6rem);
+    /* A more saturated brand blue, after mnbaq.org's electric ground. */
+    --v2-blue: #2b45d4;
+    --v2-display: var(--font-condensed), 'Arial Narrow', sans-serif;
+    --v2-band: clamp(4rem, 2.5rem + 5vw, 7.5rem);
+    --v2-cream: color-mix(in oklab, var(--white) 96%, var(--indigo));
+    scroll-padding-block-start: 6rem;
+  }
+  .v2 body {
+    background: var(--v2-blue);
+  }
+  .v2-wrap {
+    inline-size: 100%;
+    max-inline-size: var(--v2-wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  /* Display headings: the condensed face in sentence case (all caps read
+     as too loud at this size). */
+  .v2-caps {
+    font-family: var(--v2-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .v2-h2 {
+    font-family: var(--v2-display);
+    font-size: var(--v2-h2);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+  /* Small bold capitals for labels and buttons, as mnbaq.org sets them. */
+  .v2-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .v2-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: var(--r-pill);
+    color: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+  .v2-pill svg {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    transition: translate 0.3s var(--ease);
+  }
+  .v2-pill:hover svg {
+    translate: 0.2em 0;
+  }
+  .v2-pill--accent {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--navy);
+  }
+  .v2-pill--accent:hover {
+    border-color: var(--white);
+    background: var(--white);
+  }
+  .v2-pill--line:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--navy);
+  }
+  /* On light bands: navy outline turning solid navy. */
+  .v2-pill--ink {
+    color: var(--navy);
+  }
+  .v2-pill--ink:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .v2-skip {
+    position: fixed;
+    inset: 0.75rem auto auto 0.75rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    color: var(--navy);
+    translate: 0 -200%;
+  }
+  .v2-skip:focus-visible {
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v2 *,
+    .v2 *::before,
+    .v2 *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

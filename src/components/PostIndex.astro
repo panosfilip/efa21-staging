@@ -1,0 +1,46 @@
+---
+/**
+ * A view of Ενημέρωση: every post of the view, newest first, as one grid of
+ * featured images (no year grouping).
+ * Used by /enimerosi/ and its three category pages.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import { headerPhotos } from '../data/photos';
+import SectionNav from './SectionNav.astro';
+import PostList from './PostList.astro';
+import { getSection, getSectionPosts, sectionNavItems, type SectionKey } from '../lib/sections';
+
+interface Props {
+  view: SectionKey;
+}
+
+const { view } = Astro.props;
+const section = getSection(view);
+const posts = await getSectionPosts(view);
+
+---
+
+<Base title={section.title} description={section.description}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title="ΕΦΑ 21 · Ενημέρωση"
+    href="/enimerosi/rss.xml"
+  />
+
+  <PageHeader title={section.title} images={headerPhotos.enimerosi} />
+
+  <div class="wrap section">
+    <SectionNav label="Κατηγορίες" items={sectionNavItems} />
+    <PostList posts={posts} level="h2" showCategory={view === 'all'} layout="grid" />
+  </div>
+
+</Base>
+
+<style>
+  .wrap > :global(.section-nav) {
+    margin-block: 0 clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+</style>

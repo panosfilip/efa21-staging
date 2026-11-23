@@ -1,0 +1,627 @@
+---
+import { Picture } from 'astro:assets';
+import HeroSlides from '../components/HeroSlides.astro';
+import Base from '../layouts/Base.astro';
+import ContactPanel from '../components/ContactPanel.astro';
+import { site } from '../data/site';
+import PostList from '../components/PostList.astro';
+import { getPosts, isGreeting, postHref, postCover, postExcerpt, cleanTitle, formatDate, primaryCategory } from '../lib/posts';
+
+import logoWhite from '../../assets/images/brand/logo-white.png';
+// Stock photographs (Unsplash / Pexels); sources in assets/images/stock/credits.json.
+import acropolis from '../../assets/images/stock/acropolis-golden-hour.jpg';
+import parthenon from '../../assets/images/stock/parthenon.jpg';
+import olympieion from '../../assets/images/stock/olympieion-athens.jpg';
+import tholos from '../../assets/images/stock/delphi-tholos.jpg';
+import athenaNike from '../../assets/images/stock/athena-nike.jpg';
+import epidaurus from '../../assets/images/stock/epidaurus.jpg';
+import sounion from '../../assets/images/stock/sounion.jpg';
+import lindos from '../../assets/images/stock/lindos.jpg';
+import delos from '../../assets/images/stock/delos.jpg';
+
+// The four statements of the original homepage, verbatim, each leading to its page.
+const statements = [
+  {
+    text: 'Είμαστε οραματιστές μιας άλλης προσέγγισης στη λειτουργία του σωματείου μας.',
+    label: 'Ο κλάδος μας',
+    href: '/klados/',
+    image: parthenon,
+  },
+  {
+    text: 'Διεκδικούμε αδιαπραγμάτευτα την αναγνώριση των επαγγελματικών δικαιωμάτων της ειδικότητας.',
+    label: 'Επαγγελματικά δικαιώματα',
+    href: '/klados/epaggelmatika-dikaiomata/',
+    image: tholos,
+  },
+  {
+    text: 'Έχουμε συγκεκριμένες και στοχευμένες θέσεις που αφορούν τον κλάδο.',
+    label: 'Οι θέσεις μας',
+    href: '/enosi/theseis/',
+    image: athenaNike,
+  },
+  {
+    text: 'Πιστεύουμε στη δύναμη της συλλογικής δράσης.',
+    label: 'Οι άνθρωποί μας',
+    href: '/enosi/anthropoi/',
+    image: epidaurus,
+  },
+];
+
+// One news section: the newest post (greetings left out) as a featured item in
+// the left column, the next four as rows with a thumbnail in the right one.
+const [featured, ...latest] = (await getPosts()).filter((p) => !isGreeting(p)).slice(0, 5);
+const featuredCover = featured && postCover(featured);
+---
+
+<Base>
+  <!-- 1 · Hero: the original copy on indigo, photographs crossfading in beside it -->
+  <section class="hero">
+    <HeroSlides
+      slides={[
+        { src: acropolis, alt: 'Η Ακρόπολη της Αθήνας' },
+        { src: sounion, alt: 'Ο ναός του Ποσειδώνα στο Σούνιο' },
+        { src: lindos, alt: 'Η ακρόπολη της Λίνδου στη Ρόδο' },
+        { src: delos, alt: 'Ο αρχαιολογικός χώρος της Δήλου' },
+      ]}
+      imgClass="hero-bg"
+      widths={[768, 1280, 1920, 2560]}
+      sizes="100vw"
+    />
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>
+          <span class="hero-lead">Είμαστε η</span>
+          <Picture
+            class="hero-wordmark"
+            src={logoWhite}
+            alt="ΕΦΑ 21"
+            formats={['avif', 'webp']}
+            widths={[480, 960]}
+            sizes="(min-width: 60rem) 26rem, 80vw"
+            loading="eager"
+          />
+          <span class="hero-name">{site.fullName}</span>
+        </h1>
+        <p class="hero-sub">
+          Οραματιζόμαστε, στοχεύουμε, διεκδικούμε για τον κλάδο μας. Κλάδο με ιστορική εξέλιξη στην Ελληνική
+          Δημόσια Διοίκηση.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/enosi/poioi-eimaste/">Ποιοι είμαστε</a>
+          <a class="button button--quiet" href="/enimerosi/">Ενημέρωση</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Positions: a white band; the rail's picture follows the line you point at -->
+  <section class="wrap section index" aria-labelledby="index-title">
+    <div class="split">
+      <div class="rail sticky">
+        <h2 id="index-title">Τι πρεσβεύουμε</h2>
+        <div class="index-stage" aria-hidden="true">
+          {
+            statements.map((s) => (
+              <div class="frame">
+                <Picture
+                  class="frame-main"
+                  src={s.image}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  width={1080}
+                  height={1350}
+                  fit="cover"
+                  widths={[540, 810, 1080]}
+                  sizes="(min-width: 60rem) 27rem, 1px"
+                  loading="lazy"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <ul class="rows rows--lead index-list" role="list">
+        {
+          statements.map((s) => (
+            <li class="row">
+              <a href={s.href}>
+                <Picture
+                  class="row-image"
+                  src={s.image}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  width={320}
+                  height={320}
+                  fit="cover"
+                  widths={[160, 320]}
+                  sizes="5rem"
+                  loading="lazy"
+                />
+                <span class="row-text">{s.text}</span>
+                <span class="row-link">
+                  {s.label}
+                  <svg class="icon-disc" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · News: the newest post on the left, the next four as rows on the right -->
+  <section class="wrap section news" aria-labelledby="news-title">
+    <div class="band-head">
+      <h2 id="news-title">Νέα και ανακοινώσεις</h2>
+      <a class="button button--quiet" href="/enimerosi/">Όλη η ενημέρωση</a>
+    </div>
+
+    <div class="news-split">
+    {featured && (
+      <a class="featured" href={postHref(featured)}>
+        <span class:list={['featured-cover', { 'is-default': featuredCover.isDefault }]}>
+          <Picture
+            src={featuredCover.src}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 76rem) 37rem, (min-width: 60rem) 48vw, 92vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <span class="featured-text">
+          <h3 class="featured-title">{cleanTitle(featured.data.title)}</h3>
+          <span class="featured-meta">
+            <time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time>, {primaryCategory(featured)}
+          </span>
+          <span class="featured-excerpt">{postExcerpt(featured, 260)}</span>
+          <span class="featured-more" aria-hidden="true">Διαβάστε περισσότερα</span>
+        </span>
+      </a>
+    )}
+
+    <PostList posts={latest} level="h3" covers />
+    </div>
+  </section>
+
+  <!-- 4 · Contact, over one faded photograph (the Olympieion columns) that
+       runs on behind the footer card; decorative, hidden from assistive tech. -->
+  <ContactPanel
+    title="Στείλτε μας ένα μήνυμα."
+    text="Στείλτε μας το μήνυμά σας και θα επικοινωνήσουμε το συντομότερο δυνατό."
+  >
+    <div class="home-backdrop" slot="backdrop" aria-hidden="true">
+      <Picture
+        src={olympieion}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[960, 1600, 2400]}
+        sizes="100vw"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </ContactPanel>
+</Base>
+
+<style>
+  /* ---------- 1 · Hero ---------- */
+  /* A full-width --surface band under the fixed header, like every inner
+     page's PageHeader: the copy in the bands' column, the photographs on the
+     far side (wide) or across the top (small), through an eased fade. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block-start: var(--header-space);
+    background: var(--surface);
+    color: var(--white);
+    --photo: clamp(22rem, 15rem + 24vw, 30rem);
+  }
+  .hero > :global(.hero-slides) {
+    inset: 0 0 auto;
+    block-size: var(--photo);
+    /* The drift below scales the photograph; keep it inside its frame so it
+       never spills past the fade. */
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    block-size: calc(var(--photo) + 1px);
+    /* Eased (smoothstep) stops, with a soft scrim under the header bar —
+       the same fade as PageHeader. */
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--surface) 60%, transparent) 0%,
+      color-mix(in oklab, var(--surface) 44%, transparent) 6%,
+      color-mix(in oklab, var(--surface) 26%, transparent) 12%,
+      color-mix(in oklab, var(--surface) 11%, transparent) 18%,
+      transparent 24%,
+      transparent 36%,
+      color-mix(in oklab, var(--surface) 4%, transparent) 44%,
+      color-mix(in oklab, var(--surface) 16%, transparent) 52%,
+      color-mix(in oklab, var(--surface) 32%, transparent) 60%,
+      color-mix(in oklab, var(--surface) 50%, transparent) 68%,
+      color-mix(in oklab, var(--surface) 68%, transparent) 76%,
+      color-mix(in oklab, var(--surface) 84%, transparent) 84%,
+      color-mix(in oklab, var(--surface) 96%, transparent) 92%,
+      var(--surface) 100%
+    );
+  }
+  .hero :global(.hero-bg) {
+    object-position: 55% 35%;
+  }
+
+  .hero-inner {
+    display: grid;
+    align-items: center;
+    padding-block: calc(var(--photo) - var(--header-space) - 5rem) clamp(3rem, 2rem + 3.5vw, 5.5rem);
+    padding-inline: var(--band-inline);
+  }
+
+  .hero-copy {
+    display: grid;
+    justify-items: start;
+    max-inline-size: 34rem;
+  }
+
+  .hero h1 {
+    display: grid;
+    justify-items: start;
+    gap: clamp(0.75rem, 0.6rem + 0.6vw, 1.1rem);
+    color: var(--white);
+  }
+  .hero-lead {
+    font-size: var(--step-1);
+    line-height: 1;
+  }
+  .hero h1 :global(.hero-wordmark) {
+    inline-size: min(100%, clamp(15rem, 10rem + 14vw, 26rem));
+  }
+  .hero-name {
+    color: var(--lilac);
+    font-size: var(--step-2);
+    letter-spacing: var(--track);
+    line-height: 1.15;
+  }
+  .hero-sub {
+    max-inline-size: 30rem;
+    margin-block: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    color: var(--white);
+    font-size: var(--step-3);
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hero > :global(.hero-slides) {
+      inset: 0 0 0 auto;
+      inline-size: 68%;
+      block-size: auto;
+    }
+    .hero::after {
+      inset: 0 0 0 auto;
+      inline-size: 68.1%;
+      block-size: auto;
+      background: linear-gradient(
+        to right,
+        var(--surface) 0%,
+        color-mix(in oklab, var(--surface) 92%, transparent) 14%,
+        color-mix(in oklab, var(--surface) 60%, transparent) 42%,
+        color-mix(in oklab, var(--surface) 18%, transparent) 72%,
+        transparent 100%
+      );
+    }
+    .hero :global(.hero-bg) {
+      object-position: 60% 40%;
+    }
+    .hero-inner {
+      padding-block: clamp(3rem, 2rem + 3.5vw, 6rem);
+      /* Fills the first screen under the header bar, up to a cap. */
+      min-block-size: min(calc(100svh - var(--header-space)), 46rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* One orchestrated entrance. */
+    .hero h1,
+    .hero-sub,
+    .hero-actions {
+      animation: rise 1s var(--ease) both;
+    }
+    .hero-sub {
+      animation-delay: 0.1s;
+    }
+    .hero-actions {
+      animation-delay: 0.2s;
+    }
+    @keyframes rise {
+      from {
+        translate: 0 1.25rem;
+      }
+    }
+
+    /* The backdrop drifts as the hero scrolls away. */
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      .hero :global(.hero-bg) {
+        animation: drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100svh;
+      }
+      @keyframes drift {
+        to {
+          scale: 1.12;
+          translate: 0 6%;
+        }
+      }
+    }
+  }
+
+  /* ---------- 2 · Positions ---------- */
+  /* The white band: two soft brand glows, indigo from the top right and lilac
+     from the bottom left, so the ground is not flat white. Colour only, no
+     pattern; painted as background layers over the band's white. */
+  .index.index {
+    background:
+      radial-gradient(65% 75% at 100% 15%, color-mix(in oklab, var(--indigo) 24%, transparent), transparent 72%),
+      radial-gradient(60% 65% at 0% 100%, color-mix(in oklab, var(--lilac) 85%, transparent), transparent 72%),
+      var(--white);
+  }
+  .row {
+    padding-block: 0;
+  }
+  /* Small screens: a thumbnail beside each statement keeps the list short. */
+  .row a {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: start;
+    padding-block: 1.25rem;
+    text-decoration: none;
+  }
+  .row :global(picture:has(.row-image)) {
+    grid-row: span 2;
+  }
+  .row :global(.row-image) {
+    inline-size: 4.5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--r-md);
+  }
+  .row-text {
+    max-inline-size: 40ch;
+    transition: opacity 0.35s var(--ease);
+  }
+  .row-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-size: var(--step-small);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .index-stage {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .row :global(picture):has(.row-image),
+    .row :global(.row-image) {
+      display: none;
+    }
+    .row a {
+      grid-template-columns: none;
+      gap: 1.25rem;
+      padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
+    }
+    /* Pointing at one line quiets the others. */
+    .index-list:has(a:is(:hover, :focus-visible)) .row a:not(:hover, :focus-visible) .row-text {
+      opacity: 0.32;
+    }
+
+    .index-stage {
+      display: grid;
+      aspect-ratio: 4 / 5;
+      max-block-size: calc(100svh - 16rem);
+      inline-size: 100%;
+      max-inline-size: 27rem;
+    }
+    .frame {
+      grid-area: 1 / 1;
+      position: relative;
+      opacity: 0;
+      scale: 0.97;
+      transition:
+        opacity 0.5s var(--ease),
+        scale 0.7s var(--ease);
+    }
+    .frame :global(.frame-main) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      border-radius: var(--r-md);
+    }
+    .frame :global(picture:has(.frame-main)) {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* The first frame shows until a line is pointed at or focused. */
+    .index:not(:has(.row a:is(:hover, :focus-visible))) .frame:nth-child(1),
+    .index:has(.row:nth-child(1) a:is(:hover, :focus-visible)) .frame:nth-child(1),
+    .index:has(.row:nth-child(2) a:is(:hover, :focus-visible)) .frame:nth-child(2),
+    .index:has(.row:nth-child(3) a:is(:hover, :focus-visible)) .frame:nth-child(3),
+    .index:has(.row:nth-child(4) a:is(:hover, :focus-visible)) .frame:nth-child(4) {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* ---------- 3 · News ---------- */
+  /* Two columns from 60rem: the newest post on the left, the next three as
+     rows on the right (four, so the columns end level); stacked below that. */
+  .news-split {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 1.5vw, 3rem) clamp(1.75rem, 1rem + 2.5vw, 3.5rem);
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .news-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  /* Featured: the newest post, photo above its title and summary; one link. */
+  .featured {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    text-decoration: none;
+  }
+  .featured-cover {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--navy);
+  }
+  .featured-cover :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: scale 0.3s var(--ease);
+  }
+  .featured:hover .featured-cover :global(img) {
+    scale: 1.04;
+  }
+  .featured-text {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .featured-title {
+    color: var(--ink);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: var(--track);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    transition: color 0.25s var(--ease);
+  }
+  .featured:hover .featured-title {
+    color: var(--sky);
+  }
+  .featured-meta {
+    color: var(--sky);
+    font-size: var(--step-small);
+  }
+  .featured-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: var(--step-ui);
+    line-height: 1.6;
+  }
+  .featured-more {
+    margin-block-start: 0.25rem;
+    color: var(--ink);
+    font-size: var(--step-ui);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--sky);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .featured:hover .featured-cover :global(img) {
+      scale: none;
+    }
+  }
+
+  /* The next four as rows: the first sits flush with the featured photo, the
+     rules only between them. */
+  .news :global(.post-list) {
+    border-block-start: 0;
+  }
+  .news :global(.post-list li:first-child a) {
+    padding-block-start: 0;
+  }
+  .news :global(.post-list li:last-child a) {
+    border-block-end: 0;
+  }
+
+  /* ---------- 4 · Contact + footer ground ---------- */
+  /* One layer from the top of the contact band down past the footer card's
+     top edge (the overhang), under the page flow (z-index -1 against the
+     root), so the contact band and the ground around the footer card both
+     show it; they turn transparent here, over the body's navy.
+     The layer: a --surface → --navy gradient with an indigo glow low behind
+     the columns, like last light. The photograph is folded into it
+     (luminosity blend, so it takes the gradient's colours), faint, and
+     dissolves on every side: in from the top under the contact copy, out at
+     the left and right, and away into the navy below. */
+  .home-backdrop {
+    --overhang: clamp(10rem, 6rem + 10vw, 16rem);
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--overhang));
+    z-index: -1;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 78%, color-mix(in oklab, var(--indigo) 70%, transparent), transparent 72%),
+      radial-gradient(ellipse 45% 40% at 82% 30%, color-mix(in oklab, var(--sky) 18%, transparent), transparent 70%),
+      linear-gradient(to bottom, var(--surface) 0%, color-mix(in oklab, var(--surface) 55%, var(--navy)) 45%, var(--navy) 100%);
+    pointer-events: none;
+  }
+  .home-backdrop :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    opacity: 0.55;
+    mix-blend-mode: luminosity;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.35) 25%, #000 55%, #000 68%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+  @media (max-width: 47.99rem) {
+    /* Narrow: frame the temple's column cluster, not the gap. */
+    .home-backdrop :global(img) {
+      object-position: 18% 60%;
+    }
+  }
+  :global(body:has(.home-backdrop) .contact .contact-panel.contact-panel),
+  :global(body:has(> main > .contact:last-child .home-backdrop) footer.site-footer.site-footer) {
+    background: transparent;
+  }
+  /* The card's edge, now that the ground around it is navy too. */
+  :global(body:has(.home-backdrop) .site-footer .footer-inner) {
+    box-shadow: inset 0 0 0 1px var(--rule-on-dark);
+  }
+  @media (forced-colors: active) {
+    .home-backdrop {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hero::after {
+      display: none;
+    }
+  }
+</style>

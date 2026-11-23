@@ -1,0 +1,72 @@
+---
+/**
+ * Facebook and Instagram as round icon links. The icon is the only content, so
+ * each link is named by `aria-label`. Colours come from the parent through
+ * --social-fg / --social-bg (and their -hover pairs); defaults suit the navy ground.
+ */
+import { site } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<ul class:list={['social', className]} role="list" aria-label="Κοινωνικά δίκτυα">
+  {
+    site.social.map((s) => (
+      <li>
+        <a href={s.href} rel="noopener" aria-label={s.label} title={s.label}>
+          {s.icon === 'facebook' ? (
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <path
+                fill="currentColor"
+                d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2Z"
+              />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" />
+            </svg>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    background: var(--social-bg, color-mix(in oklab, var(--white) 10%, transparent));
+    color: var(--social-fg, var(--white));
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  a:hover {
+    background: var(--social-hover-bg, var(--white));
+    color: var(--social-hover-fg, var(--navy));
+  }
+  svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  @media (forced-colors: active) {
+    a {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

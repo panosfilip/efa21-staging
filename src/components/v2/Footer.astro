@@ -1,0 +1,171 @@
+---
+/**
+ * v2 footer, after mnbaq.org's: the wordmark and the motto large on the left,
+ * the link columns on the right, a thin row of social icons, copyright and
+ * the legal pages below. Full-width navy.
+ */
+import { Image } from 'astro:assets';
+import { primaryNav, isGroup } from '../../data/nav';
+import { site } from '../../data/site';
+import logoWhite from '../../../assets/images/brand/logo-white.png';
+
+const groups = primaryNav.filter(isGroup);
+const singles = primaryNav.filter((item) => !isGroup(item));
+const legal = [
+  { label: 'Όροι χρήσης', href: '/oroi-xrisis/' },
+  { label: 'Πολιτική απορρήτου', href: '/politiki-aporritou/' },
+  { label: 'Προσβασιμότητα', href: '/prosvasimotita/' },
+];
+---
+
+<footer class="v2-footer">
+  <div class="v2-wrap top">
+    <div class="brand">
+      <a href="/v2/" aria-label="ΕΦΑ 21 — αρχική σελίδα">
+        <Image src={logoWhite} alt="" widths={[480, 960, 1360]} sizes="(min-width: 60rem) 34rem, 80vw" loading="lazy" />
+      </a>
+      <p class="motto v2-caps">Οραματιζόμαστε, στοχεύουμε, διεκδικούμε για τον κλάδο μας.</p>
+    </div>
+
+    <nav class="cols" aria-label="Χάρτης ιστότοπου">
+      {
+        groups.map((g) => (
+          <div>
+            <h2 class="v2-caps">{g.label}</h2>
+            <ul role="list">
+              {g.children.map((c) => (
+                <li>
+                  <a href={c.href}>{c.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div>
+        <h2 class="v2-caps">{site.name}</h2>
+        <ul role="list">
+          {singles.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="v2-wrap bottom">
+    <ul class="social" role="list" aria-label="Κοινωνικά δίκτυα">
+      {
+        site.social.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener" aria-label={s.label} title={s.label}>
+              {s.icon === 'facebook' ? (
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                  <path fill="currentColor" d="M13.6 21.5v-8.2h2.8l.4-3.3h-3.2V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.4v3.3h2.8v8.2Z" />
+                </svg>
+              ) : (
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" />
+                </svg>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>{site.copyright}</p>
+    <ul class="legal" role="list">
+      {legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .v2-footer {
+    padding-block: var(--v2-band) 1.5rem;
+    background: var(--navy);
+    color: var(--lilac);
+    font-size: var(--step-small);
+  }
+  .top {
+    display: grid;
+    gap: 3rem var(--gutter);
+  }
+  .brand img {
+    inline-size: clamp(14rem, 6rem + 26vw, 34rem);
+    block-size: auto;
+  }
+  .motto {
+    max-inline-size: 18ch;
+    margin-block-start: 1.5rem;
+    color: var(--white);
+    font-size: clamp(2rem, 1rem + 3vw, 4rem);
+    line-height: 0.95;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 2rem var(--gutter);
+  }
+  .cols h2 {
+    margin-block-end: 1rem;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .cols li + li {
+    margin-block-start: 0.45rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  .cols a:hover,
+  .legal a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-block-start: clamp(3rem, 2rem + 4vw, 6rem);
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--rule-on-dark);
+  }
+  .social {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 1px solid var(--rule-on-dark);
+    border-radius: 50%;
+    color: var(--white);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .social a:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--navy);
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-inline-start: auto;
+  }
+  @media (min-width: 60rem) {
+    .top {
+      grid-template-columns: 6fr 6fr;
+    }
+  }
+</style>

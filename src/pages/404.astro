@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { headerPhotos } from '../data/photos';
+import { primaryNav, isGroup, type NavLink } from '../data/nav';
+
+// The header's groups, plus the stand-alone pages gathered in one more group.
+const groups = primaryNav.filter(isGroup).map((g) => ({ label: g.label, links: g.children }));
+const singles = primaryNav.filter((i): i is NavLink => !isGroup(i));
+if (singles.length) groups.push({ label: 'Περισσότερα', links: singles });
+---
+
+<Base title="Η σελίδα δεν βρέθηκε" description="Η σελίδα που ζητήσατε δεν υπάρχει στον ιστότοπο της ΕΦΑ 21.">
+  <meta slot="head" name="robots" content="noindex" />
+
+  <PageHeader title="Η σελίδα δεν βρέθηκε" lead="Η διεύθυνση που ανοίξατε δεν υπάρχει ή έχει αλλάξει."
+    images={headerPhotos.notFound}
+  />
+
+  <nav class="wrap section" aria-labelledby="sections-title">
+    <h2 id="sections-title">Ενότητες</h2>
+    <div class="groups">
+      {
+        groups.map((g) => (
+          <div>
+            <h3>{g.label}</h3>
+            <ul role="list">
+              {g.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </nav>
+
+</Base>
+
+<style>
+  h2 {
+    font-size: var(--step-1);
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem var(--gutter);
+    margin-block-start: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  }
+  h3 {
+    padding-block-end: 0.9rem;
+    border-block-end: 1px solid var(--ink);
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-block-size: 3rem;
+    border-block-end: 1px solid var(--rule);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.25s var(--ease);
+  }
+  li a:hover {
+    color: var(--sky);
+  }
+</style>

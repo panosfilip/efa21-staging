@@ -1,0 +1,271 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+// Stock photographs (Unsplash / Pexels); sources and subjects in credits.json.
+import credits from '../../assets/images/stock/credits.json';
+import acropolisMuseum from '../../assets/images/stock/acropolis-museum.jpg';
+import sculpture from '../../assets/images/stock/museum-sculpture.jpg';
+import knossos from '../../assets/images/stock/knossos.jpg';
+import delos from '../../assets/images/stock/delos.jpg';
+import lindos from '../../assets/images/stock/lindos.jpg';
+import olympia from '../../assets/images/stock/olympia.jpg';
+import caryatids from '../../assets/images/stock/erechtheion-caryatids.jpg';
+import heraklionMuseum from '../../assets/images/stock/heraklion-museum.jpg';
+import dodona from '../../assets/images/stock/dodona-theatre.jpg';
+import mystras from '../../assets/images/stock/mystras.jpg';
+import phaistosDisc from '../../assets/images/stock/phaistos-disc.jpg';
+import philippi from '../../assets/images/stock/philippi.jpg';
+import kos from '../../assets/images/stock/kos-agora.jpg';
+
+/**
+ * The 19 links of the old page, in the source order. The source listed bare
+ * URLs; the titles are the institutions' names (to be confirmed by the client),
+ * the host stays visible below each title.
+ */
+const links = [
+  { title: 'Δημοσίευμα της Ναυτεμπορικής', href: 'https://m.naftemporiki.gr/story/1591723' },
+  { title: 'Μουσείο του Λούβρου', href: 'https://www.louvre.fr/en' },
+  { title: 'Βρετανικό Μουσείο', href: 'https://www.britishmuseum.org/' },
+  { title: 'Γερμανικό Εθνικό Μουσείο, Νυρεμβέργη', href: 'https://www.gnm.de/' },
+  { title: 'Μουσείο Ακρόπολης', href: 'https://www.theacropolismuseum.gr/' },
+  { title: 'Εθνικό Αρχαιολογικό Μουσείο', href: 'https://www.namuseum.gr/' },
+  { title: 'Μουσείο Βυζαντινού Πολιτισμού', href: 'https://www.mbp.gr/' },
+  { title: 'Αρχαιολογικό Μουσείο Θεσσαλονίκης', href: 'https://www.amth.gr/' },
+  { title: 'Μουσείο Νεότερου Ελληνικού Πολιτισμού', href: 'http://www.mnep.gr/' },
+  { title: 'Εθνική Πινακοθήκη', href: 'https://www.nationalgallery.gr/el/' },
+  { title: 'Μουσείο Μπενάκη', href: 'https://www.benaki.org/index.php?lang=el' },
+  { title: 'Ίδρυμα Βασίλη και Ελίζας Γουλανδρή', href: 'https://goulandris.gr/el/' },
+  { title: 'Μουσείο Κυκλαδικής Τέχνης', href: 'https://cycladic.gr/' },
+  { title: 'Πλανητάριο – Ίδρυμα Ευγενίδου', href: 'https://www.eef.edu.gr/el/to-idryma/planitario/' },
+  { title: 'Ίδρυμα Μείζονος Ελληνισμού', href: 'http://www.fhw.gr/fhw/' },
+  { title: 'Μουσείο Ελληνικής Παιδικής Τέχνης', href: 'https://www.childrensartmuseum.gr/' },
+  // Plain text without a link in the source.
+  { title: 'Ελληνικό Παιδικό Μουσείο', href: 'https://www.hcm.gr/' },
+  { title: 'Museum of Illusions', href: 'https://www.museumofillusions.gr/' },
+  {
+    title: 'Online περιήγηση στο Μουσείο Ερμιτάζ της Αγίας Πετρούπολης',
+    href: 'http://www.monopoli.gr/2020/03/26/promotional-items/gallery-promo-items/379941/online-periigisi-sto-mouseio-ermitaz-tis-agias-petroupolis/',
+  },
+].map((l) => ({ ...l, host: new URL(l.href).hostname.replace(/^www\./, '') }));
+
+const caption = (file: string) => credits.images.find((i) => i.file === file)?.subject ?? '';
+
+// Two wide frames, then rows of three narrower ones (keep the count at 2 + 3n).
+const photos = [
+  {
+    src: sculpture,
+    file: 'museum-sculpture.jpg',
+    alt: 'Σειρά από αρχαίες μαρμάρινες κεφαλές πάνω σε βάθρα, μπροστά σε πράσινο τοίχο',
+    position: '60% 50%',
+  },
+  {
+    src: knossos,
+    file: 'knossos.jpg',
+    alt: 'Αναστηλωμένη στοά με τρεις κόκκινους κίονες και τοιχογραφία ταύρου κάτω από γαλάζιο ουρανό',
+    position: '55% 55%',
+  },
+  {
+    src: delos,
+    file: 'delos.jpg',
+    alt: 'Τέσσερις μαρμάρινοι κίονες με επιστύλιο ανάμεσα σε ερείπια, με έναν βραχώδη λόφο στο βάθος',
+    position: '35% 50%',
+  },
+  {
+    src: lindos,
+    file: 'lindos.jpg',
+    alt: 'Δωρικοί κίονες και τοίχος ναού από ώχρινο πωρόλιθο, με δύο επισκέπτες στα δεξιά',
+    position: '40% 50%',
+  },
+  {
+    src: olympia,
+    file: 'olympia.jpg',
+    alt: 'Τρεις ιωνικοί κίονες με επιστύλιο πάνω σε κυκλική κρηπίδα, ανάμεσα σε δέντρα',
+    position: '50% 45%',
+  },
+  {
+    src: heraklionMuseum,
+    file: 'heraklion-museum.jpg',
+    alt: 'Φωτεινή αίθουσα μουσείου με μαρμάρινα αγάλματα σε βάθρα και επισκέπτες ανάμεσά τους',
+    position: '50% 55%',
+  },
+  {
+    src: dodona,
+    file: 'dodona-theatre.jpg',
+    alt: 'Αεροφωτογραφία αρχαίου θεάτρου με πέτρινες κερκίδες, ανάμεσα σε πράσινους λόφους',
+    position: '50% 50%',
+  },
+  {
+    src: mystras,
+    file: 'mystras.jpg',
+    alt: 'Βυζαντινή μονή με τρούλους και καμπαναριό σε κατάφυτη πλαγιά',
+    position: '50% 45%',
+  },
+  {
+    src: phaistosDisc,
+    file: 'phaistos-disc.jpg',
+    alt: 'Πήλινος δίσκος με σφραγισμένα σύμβολα σε σπείρα, πάνω σε βάση σε προθήκη μουσείου',
+    position: '50% 45%',
+  },
+  {
+    src: philippi,
+    file: 'philippi.jpg',
+    alt: 'Μαρμάρινο θύρωμα όρθιο ανάμεσα σε ερείπια, κάτω από γαλάζιο ουρανό',
+    position: '50% 50%',
+  },
+  {
+    src: kos,
+    file: 'kos-agora.jpg',
+    alt: 'Δύο κίονες με επιστύλιο ανάμεσα σε ερείπια, φοίνικες και πεύκα',
+    position: '40% 50%',
+  },
+];
+---
+
+<Base
+  title="Πάμε μουσείο;"
+  description="Χρήσιμοι σύνδεσμοι για μουσεία στην Ελλάδα και το εξωτερικό, και φωτογραφίες από αρχαιολογικούς χώρους."
+>
+  <PageHeader
+    title="Πάμε μουσείο;"
+    dot={false}
+    images={[
+      { src: acropolisMuseum, alt: 'Η αίθουσα του Παρθενώνα στο Μουσείο Ακρόπολης, με επισκέπτες μπροστά στα γλυπτά', position: '60% 45%' },
+      { src: sculpture, alt: 'Αρχαίες μαρμάρινες κεφαλές σε αίθουσα μουσείου', position: '50% 45%' },
+      { src: caryatids, alt: 'Οι Καρυάτιδες στη νότια πρόσταση του Ερεχθείου', position: '50% 58%' },
+    ]}
+  />
+
+  <section class="wrap section" aria-labelledby="links-title">
+    <h2 id="links-title">Χρήσιμοι Σύνδεσμοι που αφορούν Μουσεία</h2>
+    <ul class="links" role="list">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} rel="noopener">
+              <span class="link-title">{l.title}</span>
+              <span class="meta">{l.host}</span>
+              <svg class="link-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="photos-title">
+    <h2 id="photos-title">Αρχαιολογικοί χώροι και μουσεία</h2>
+    <div class="mosaic">
+      {
+        photos.map((p, i) => (
+          <figure>
+            <Picture
+              src={p.src}
+              alt={p.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 768, 1100, 1536]}
+              sizes={i < 2 ? '(min-width: 60rem) 50vw, 100vw' : '(min-width: 60rem) 33vw, 100vw'}
+              loading="lazy"
+              decoding="async"
+              style={`object-position:${p.position}`}
+            />
+            <figcaption class="meta">{caption(p.file)}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+</Base>
+
+<style>
+
+  /* Link directory: rows on rule lines, as many columns as fit. */
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    column-gap: var(--gutter);
+    border-block-start: 1px solid var(--ink);
+  }
+  .links li {
+    display: grid;
+  }
+  .links a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: start;
+    gap: 0.2rem 1rem;
+    min-block-size: 4.5rem;
+    padding-block: 0.9rem;
+    border-block-end: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .link-title {
+    color: var(--ink);
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: var(--track);
+    transition: color 0.25s var(--ease);
+  }
+  .links .meta {
+    grid-column: 1;
+    overflow-wrap: anywhere;
+  }
+  .link-icon {
+    grid-area: 1 / 2 / span 2;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.15rem;
+    color: var(--sky);
+    transition:
+      translate 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .links a:hover .link-title {
+    color: var(--sky);
+  }
+  .links a:hover .link-icon {
+    color: var(--ink);
+    translate: 0.15rem -0.15rem;
+  }
+
+  /* Photographs: fixed 3:2 frames, so nothing shifts while they load. */
+  .mosaic {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 1.5vw, 3rem) var(--gutter);
+  }
+  figure {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  figure :global(picture) {
+    display: block;
+  }
+  figure :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+
+  @media (min-width: 60rem) {
+    .mosaic {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    figure {
+      grid-column: span 2;
+    }
+    figure:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+  }
+</style>

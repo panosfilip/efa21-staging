@@ -1,0 +1,509 @@
+/* ΕΦΑ 21 — global tokens and base styles. See DESIGN.md. */
+
+:root {
+  color-scheme: dark;
+
+  /* Brand palette, sampled from the logo and the original site. */
+  --indigo: #3e54a5;
+  --navy: #02024d;
+  --orange: #f04e23;
+  --blush: #f5ebe9;
+  --blush-deep: #e8dcda;
+  --lilac: #d1d1e3;
+  --slate: #4e4e61;
+  --white: #fff;
+
+  /* Roles */
+  /* A lighter blue for small text on the dark ground (from the old site's palette). */
+  --sky: #a2b6ec;
+
+  /* Dark site: the ground is the brand navy (the client found the old site too
+     bright). Panels sit one step lighter, towards the logo's indigo. */
+  --ground: var(--navy);
+  --surface: color-mix(in oklab, var(--navy) 70%, var(--indigo));
+  /* Light ground of the inner-page sheet: a cool white from the brand indigo. */
+  --paper: color-mix(in oklab, var(--white) 93%, var(--indigo));
+  --ink: var(--white);
+  --text: var(--lilac);
+  --rule: color-mix(in oklab, var(--white) 22%, transparent);
+  --rule-on-dark: color-mix(in oklab, var(--white) 22%, transparent);
+
+  --font-text: var(--font-manrope), 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-text);
+
+  /* Type scale — each max is at most 2.5× its min so 200% zoom still works. */
+  --step-display: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  --step-1: clamp(1.625rem, 1.25rem + 1.3vw, 2.375rem);
+  --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5625rem);
+  --step-3: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --step-body: 1rem;
+  /* Reading text inside the light bands. */
+  --step-text: 1.0625rem;
+  /* Buttons, nav links, excerpts, tables. */
+  --step-ui: 0.9375rem;
+  --step-small: 0.875rem;
+
+  /* Tracking: headings, then everything else set at weight 500 (leads, rows, titles). */
+  --track-tight: -0.035em;
+  --track: -0.02em;
+
+  --gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  --section: clamp(3.5rem, 2.25rem + 4.5vw, 6.5rem);
+  --measure: 62ch;
+  --page: 98rem;
+
+  --r-lg: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+  --r-md: clamp(0.875rem, 0.7rem + 0.6vw, 1.25rem);
+  --r-pill: 999px;
+  --edge: clamp(0.5rem, 0.25rem + 1vw, 1rem);
+  /* Inline margin of the coloured panels: the container's text edge on wide
+     screens, a thin edge on small ones. */
+  --panel-inline: max(var(--edge), calc((100vw - var(--page)) / 2 + var(--gutter)));
+  /* Inline padding inside a coloured panel (hero, page header, contact). */
+  --panel-pad: clamp(1.25rem, 0.75rem + 2.5vw, 3.5rem);
+  --header-space: 5.5rem;
+  /* Inner pages: the column inside full-width bands, and the inline padding
+     that centres it (a % here resolves against the band, not the viewport). */
+  --band: 76rem;
+  --band-inline: max(var(--gutter), calc((100% - var(--band)) / 2));
+  /* Space between the rail and the body of the 5fr / 7fr split. */
+  --split-gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  /* Top of sticky rails, clear of the header bar. */
+  --sticky-top: 7.5rem;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The root scroller answers scroll-state queries (BackToTop). */
+  container-type: scroll-state;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block-start: 7rem;
+  /* The browser's scrollbar in the brand orange on the navy ground. */
+  scrollbar-color: var(--orange) var(--ground);
+}
+
+/* Older Safari: no scrollbar-color, the WebKit pseudo-elements instead. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--ground);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--ground);
+    border-radius: 999px;
+    background: var(--orange);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--step-body);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--track-tight);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+/* ---------- Shared pieces ---------- */
+
+.wrap {
+  inline-size: 100%;
+  max-inline-size: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Inner pages: a block of content under the PageHeader. */
+.section {
+  padding-block-start: var(--section);
+}
+/* Bands. Inner-page content runs edge to edge in light bands (no rounded
+   sheet, no boxes), with the copy in a centred column of --band. Consecutive
+   bands alternate white and --paper. Role tokens are remapped inside them;
+   components that use --ink / --text / --rule / --sky / --surface follow. */
+.wrap.section {
+  inline-size: auto;
+  max-inline-size: none;
+  margin: 0;
+  padding-block: var(--section);
+  padding-inline: var(--band-inline);
+  background: var(--white);
+  color: var(--text);
+  font-size: var(--step-text);
+  line-height: 1.65;
+
+  --ink: var(--navy);
+  --text: color-mix(in oklab, var(--navy) 45%, var(--slate));
+  --rule: color-mix(in oklab, var(--navy) 16%, transparent);
+  --rule-on-dark: var(--rule);
+  --sky: var(--indigo);
+  --surface: var(--paper);
+}
+.wrap.section:nth-child(even of .section) {
+  background: var(--paper);
+  --surface: var(--white);
+}
+.wrap.section .button--quiet {
+  border-color: color-mix(in oklab, var(--navy) 35%, transparent);
+  color: var(--navy);
+}
+.wrap.section .button--quiet:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+.wrap.section ::selection {
+  background: var(--navy);
+}
+/* Default type inside every band, at zero specificity so a component's own
+   scoped rule always wins. Pages should not restyle these. */
+:where(.wrap.section, .panel) h2 {
+  max-inline-size: 26ch;
+  margin-block-end: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-size: var(--step-1);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+:where(.wrap.section, .panel) h3 {
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+:where(.wrap.section, .panel) strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+:where(.wrap.section, .panel) ul:not([role='list']) {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+:where(.wrap.section, .panel) li::marker {
+  color: var(--sky);
+}
+
+/* Section titles carry a short orange rule, the one accent on a band. Page
+   titles (h1) close with the orange dot instead; never both. */
+:is(.wrap.section, .panel) :is(section, .rail, .band-head) > h2:first-child::after,
+:is(.wrap.section, .panel) > h2:first-child::after {
+  content: '';
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 3px;
+  margin-block-start: clamp(0.875rem, 0.75rem + 0.4vw, 1.125rem);
+  background: var(--orange);
+}
+
+/* ---------- Shared band patterns ---------- */
+
+/* The one composition: a 5fr rail (heading, index, sticky picture) and a
+   7fr body. The body may come first in the source; the rail moves left. */
+.split {
+  display: grid;
+  gap: var(--split-gap);
+}
+.split > * {
+  min-inline-size: 0;
+}
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  .split > :is(.rail, .page-index) {
+    order: -1;
+  }
+  .sticky {
+    position: sticky;
+    inset-block-start: var(--sticky-top);
+  }
+}
+
+/* A band's title with an action on the far side. */
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-block-end: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+}
+.band-head > h2 {
+  margin-block-end: 0;
+}
+
+/* Sections stacked in a body column. */
+.stack {
+  display: grid;
+  align-content: start;
+  gap: var(--section);
+}
+
+/* A statement: larger, ink, medium weight. */
+.lead {
+  max-inline-size: 40ch;
+  color: var(--ink);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--track);
+  text-wrap: pretty;
+}
+
+/* Ruled rows: an ink line opens the list, a hairline under every row. */
+.rows {
+  border-block-start: 1px solid var(--ink);
+}
+.rows > li {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: var(--track);
+}
+/* Rows of statements: one step larger. */
+.rows--lead > li {
+  padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-size: var(--step-2);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* The round arrow at the end of a row link; fills orange when the link is
+   pointed at. */
+.icon-disc {
+  box-sizing: content-box;
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  padding: 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+a:is(:hover, :focus-visible) .icon-disc {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--navy);
+}
+
+/* A pictogram (Icon.astro) in an orange ring, beside or above a group's
+   heading. Decorative; the heading carries the meaning. Orange is the line
+   only, never a fill at rest. */
+.icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+}
+.icon-badge svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+/* A navy band among the light ones, its copy in the same column. */
+.panel {
+  padding: var(--section) var(--band-inline);
+  background: var(--surface);
+}
+
+/* A group inside a band. Not a box: a heavy rule above and open space, so
+   pages read as one flowing document rather than stacked cards. */
+.card {
+  padding-block-start: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  border-block-start: 1px solid var(--ink);
+}
+
+/* Small secondary text (dates, counts, hosts). Goes below titles, never above. */
+.meta {
+  color: var(--sky);
+  font-size: var(--step-small);
+}
+
+/* The orange full stop of the logo, reused to close display headings. */
+.dot {
+  color: var(--orange);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 500;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+/* Buttons and text links */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  min-block-size: 2.875rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--orange);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: var(--step-ui);
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+.button:hover {
+  background: var(--white);
+}
+.button--quiet {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--white);
+}
+.button--quiet:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.arrow {
+  inline-size: 1.5em;
+  block-size: 0.75em;
+  flex: none;
+  transition: translate 0.25s var(--ease);
+}
+a:hover > .arrow {
+  translate: 0.3em 0;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  padding-block: 0.4rem;
+  border-block-end: 1px solid currentColor;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  /* In-page links (back to top, in-page index) glide instead of jumping. */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .wrap.section {
+    border-block-start: 1px solid CanvasText;
+  }
+  .button {
+    border-color: ButtonText;
+  }
+  .dot {
+    color: CanvasText;
+  }
+}

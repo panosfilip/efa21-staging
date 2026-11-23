@@ -1,0 +1,131 @@
+---
+/**
+ * Νομοθεσία — the reference texts of the branch (posts in the `laws` category).
+ * The old page (content/pages/nomothesia.md) had no copy of its own, only the
+ * feed. A reference list, so it is ordered by title, not by date.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { headerPhotos } from '../../data/photos';
+import Icon from '../../components/Icon.astro';
+import { getPosts, cleanTitle, postHref, postExcerpt } from '../../lib/posts';
+
+
+
+const collator = new Intl.Collator('el', { numeric: true });
+const laws = (await getPosts())
+  .filter((post) => post.data.categories.some((c) => c.slug === 'laws'))
+  .sort((a, b) => collator.compare(cleanTitle(a.data.title), cleanTitle(b.data.title)))
+  .map((post) => ({ ...post, data: { ...post.data, excerpt: postExcerpt(post) } }));
+
+const count = laws.length === 1 ? '1 κείμενο' : `${laws.length} κείμενα`;
+---
+
+<Base title="Νομοθεσία" description="Νόμοι, κώδικες και κείμενα αναφοράς για τον κλάδο της φύλαξης αρχαιοτήτων.">
+  <PageHeader title="Νομοθεσία" images={headerPhotos.nomothesia}>
+    <Fragment slot="meta">{count}</Fragment>
+  </PageHeader>
+
+  <div class="wrap section">
+    {
+      laws.length === 0 ? (
+        <p>Δεν υπάρχουν ακόμη κείμενα εδώ.</p>
+      ) : (
+        <ul class="laws" role="list">
+          {laws.map((post) => (
+            <li>
+              <a class="law" href={postHref(post)}>
+                <span class="icon-badge"><Icon name="document" /></span>
+                <h2>{cleanTitle(post.data.title)}</h2>
+                {post.data.excerpt && <p>{post.data.excerpt}</p>}
+                <span class="law-more">
+                  Διαβάστε το κείμενο
+                  <svg class="icon-disc" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+</Base>
+
+<style>
+  /* Reference texts as ruled rows, two columns on wide screens: title, what
+     it is, the way in. No boxes. The upload date is left out — under a law's
+     title it reads as the law's date. */
+  .laws {
+    display: grid;
+    column-gap: var(--split-gap);
+    border-block-start: 1px solid var(--ink);
+  }
+  .laws li {
+    border-block-end: 1px solid var(--rule);
+  }
+  .law {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 0.75rem clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+    block-size: 100%;
+    padding-block: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    text-decoration: none;
+  }
+  .law .icon-badge {
+    grid-row: 1 / -1;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .law:is(:hover, :focus-visible) .icon-badge {
+    background: var(--orange);
+    color: var(--navy);
+  }
+  .law > :not(.icon-badge) {
+    grid-column: 2;
+  }
+  .law h2 {
+    padding-block-start: 0.6rem;
+    transition: color 0.25s var(--ease);
+  }
+  .law:hover h2 {
+    color: var(--sky);
+  }
+  h2 {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: var(--track);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .law p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: var(--step-ui);
+    line-height: 1.55;
+  }
+  .law-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-block-start: 0.5rem;
+    color: var(--ink);
+    font-size: var(--step-small);
+    font-weight: 600;
+  }
+  @media (min-width: 60rem) {
+    .laws {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+
+</style>

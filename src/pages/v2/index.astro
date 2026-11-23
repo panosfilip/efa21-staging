@@ -1,0 +1,891 @@
+---
+/**
+ * /v2/ — a complete homepage redesign after mnbaq.org: a saturated brand
+ * blue band up top with large condensed headings and a full-bleed photo,
+ * a staggered gallery whose ground darkens as it scrolls, light bands for
+ * news and links, a large-type contact band and a footer led by the wordmark.
+ * Built only from src/components/v2/; data and copy come from the shared
+ * data files and content (verbatim).
+ */
+import { Picture } from 'astro:assets';
+import Layout from '../../components/v2/Layout.astro';
+import { site } from '../../data/site';
+import { getPosts, isGreeting, postHref, postCover, cleanTitle, formatDate, primaryCategory } from '../../lib/posts';
+
+import logoWhite from '../../../assets/images/brand/logo-white.png';
+// Stock photographs; sources in assets/images/stock/credits.json.
+import acropolis from '../../../assets/images/stock/acropolis-golden-hour.jpg';
+import parthenon from '../../../assets/images/stock/parthenon.jpg';
+import tholos from '../../../assets/images/stock/delphi-tholos.jpg';
+import athenaNike from '../../../assets/images/stock/athena-nike.jpg';
+import epidaurus from '../../../assets/images/stock/epidaurus.jpg';
+import hephaisteion from '../../../assets/images/stock/hephaisteion.jpg';
+import olympia from '../../../assets/images/stock/olympia.jpg';
+import sculpture from '../../../assets/images/stock/museum-sculpture.jpg';
+import acropolisMuseum from '../../../assets/images/stock/acropolis-museum.jpg';
+import caryatids from '../../../assets/images/stock/erechtheion-caryatids.jpg';
+
+// The four statements of the original homepage, verbatim.
+const statements = [
+  {
+    label: 'Ο κλάδος μας',
+    text: 'Είμαστε οραματιστές μιας άλλης προσέγγισης στη λειτουργία του σωματείου μας.',
+    href: '/klados/',
+    image: parthenon,
+    w: 1600,
+    h: 1200,
+  },
+  {
+    label: 'Επαγγελματικά δικαιώματα',
+    text: 'Διεκδικούμε αδιαπραγμάτευτα την αναγνώριση των επαγγελματικών δικαιωμάτων της ειδικότητας.',
+    href: '/klados/epaggelmatika-dikaiomata/',
+    image: tholos,
+    w: 1080,
+    h: 1350,
+  },
+  {
+    label: 'Οι θέσεις μας',
+    text: 'Έχουμε συγκεκριμένες και στοχευμένες θέσεις που αφορούν τον κλάδο.',
+    href: '/enosi/theseis/',
+    image: athenaNike,
+    w: 1080,
+    h: 1080,
+  },
+  {
+    label: 'Οι άνθρωποί μας',
+    text: 'Πιστεύουμε στη δύναμη της συλλογικής δράσης.',
+    href: '/enosi/anthropoi/',
+    image: epidaurus,
+    w: 1800,
+    h: 1200,
+  },
+];
+
+const quick = [
+  { label: 'Ποιοι είμαστε', href: '/enosi/poioi-eimaste/' },
+  { label: 'Οι θέσεις μας', href: '/enosi/theseis/' },
+  { label: 'Νομοθεσία', href: '/klados/nomothesia/' },
+  { label: 'Ανακοινώσεις', href: '/enimerosi/anakoinoseis/' },
+];
+
+const links = [
+  { label: 'Νομοθεσία', href: '/klados/nomothesia/', image: olympia, alt: 'Οι κίονες του Φιλιππείου στην Αρχαία Ολυμπία' },
+  { label: 'Ανακοινώσεις', href: '/enimerosi/anakoinoseis/', image: caryatids, alt: 'Οι Καρυάτιδες στο Ερέχθειο' },
+  { label: 'Δημοσιεύματα', href: '/enimerosi/dimosieumata/', image: sculpture, alt: 'Μαρμάρινες κεφαλές σε αίθουσα μουσείου' },
+  { label: 'Πάμε μουσείο', href: '/pame-mouseio/', image: acropolisMuseum, alt: 'Το Μουσείο Ακρόπολης' },
+];
+
+const latest = (await getPosts()).filter((p) => !isGreeting(p)).slice(0, 4);
+
+const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+---
+
+<Layout>
+  <!-- 1 · Hero: the Acropolis full bleed, the motto in very large capitals over an indigo wash, the wordmark large -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-photo">
+      <Picture
+        src={acropolis}
+        alt="Η Ακρόπολη της Αθήνας στη χρυσή ώρα"
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1920, 2560]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title v2-caps">
+        <span>Οραματιζόμαστε,</span>
+        <span>στοχεύουμε,</span>
+        <span>διεκδικούμε<span class="dot">.</span></span>
+      </h1>
+      <p>για τον κλάδο μας. Κλάδο με ιστορική εξέλιξη στην Ελληνική Δημόσια Διοίκηση.</p>
+      <div class="hero-actions">
+        <a class="v2-pill v2-pill--accent" href="/enosi/poioi-eimaste/">Ποιοι είμαστε <Fragment set:html={arrow} /></a>
+        <a class="v2-pill v2-pill--line" href="/enimerosi/">Ενημέρωση</a>
+      </div>
+      <p class="hero-status"><span class="dot" aria-hidden="true">●</span> {site.fullName}</p>
+    </div>
+    <Picture
+      class="hero-mark"
+      src={logoWhite}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[960, 1440, 1920]}
+      sizes="64vw"
+      loading="eager"
+    />
+  </section>
+
+  <!-- 2 + 3 share one blue field, which darkens to navy as it scrolls -->
+  <div class="field">
+  <!-- 2 · Intro: small text, a very large statement, quick links as pills -->
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="v2-wrap intro-grid">
+      <h2 id="intro-title" class="v2-h2">Είμαστε μια ομάδα εργασίας<span class="dot">.</span></h2>
+      <p class="intro-text">
+        <strong>Φυλάμε μουσεία</strong> και αρχαιολογικούς χώρους κατ’ επαγγελματική επιλογή και απασχολούμαστε όλοι στο{' '}
+        <strong>Υπουργείο Πολιτισμού και Αθλητισμού.</strong>
+      </p>
+      <nav class="intro-quick" aria-labelledby="quick-title">
+        <h3 id="quick-title" class="v2-label">Με μια ματιά</h3>
+        <ul role="list">
+          {quick.map((q) => <li><a class="v2-pill v2-pill--line" href={q.href}>{q.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 3 · Statements: a staggered wall; the heading and the first frame open it -->
+  <section class="values" aria-labelledby="values-title">
+    <div class="v2-wrap values-grid">
+      <h2 id="values-title" class="v2-h2">Τι πρεσβεύουμε</h2>
+        {
+          statements.map((s) => (
+            <div class="value">
+              <a href={s.href}>
+                <span class="values-frame">
+                  <Picture
+                    src={s.image}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    width={s.w}
+                    height={s.h}
+                    fit="cover"
+                    widths={[480, 800, 1200, s.w]}
+                    sizes="(min-width: 60rem) 46vw, 92vw"
+                    loading="lazy"
+                  />
+                </span>
+                <h3 class="v2-caps">{s.text}</h3>
+                <span class="values-link v2-label">{s.label} <Fragment set:html={arrow} /></span>
+              </a>
+            </div>
+          ))
+        }
+    </div>
+  </section>
+  </div>
+
+  <!-- 4 · News: centred heading, four cards in a row (a snap row on small screens) -->
+  <section class="news band-cream" aria-labelledby="news-title">
+    <div class="v2-wrap">
+      <div class="news-head">
+        <h2 id="news-title" class="v2-h2">Νέα και ανακοινώσεις</h2>
+        <a class="round" href="/enimerosi/" aria-label="Όλη η ενημέρωση" set:html={arrow} />
+      </div>
+      <ol class="news-row" role="list">
+        {
+          latest.map((post) => {
+            const cover = postCover(post);
+            return (
+              <li>
+                <a href={postHref(post)}>
+                  <span class:list={['news-cover', { 'is-default': cover.isDefault }]}>
+                    <Picture
+                      src={cover.src}
+                      alt=""
+                      formats={['avif', 'webp']}
+                      widths={[400, 640, 960]}
+                      sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, 78vw"
+                      loading="lazy"
+                    />
+                  </span>
+                  <h3 class="v2-caps">{cleanTitle(post.data.title)}</h3>
+                  <span class="news-meta">
+                    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  </span>
+                  <span class="tag v2-label">{primaryCategory(post)}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ol>
+      <div class="news-foot">
+        <a class="v2-pill v2-pill--accent" href="/enimerosi/">Όλη η ενημέρωση <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Feature: the profession, large photograph -->
+  <section class="feature band-light" aria-labelledby="feature-title">
+    <div class="v2-wrap feature-grid">
+      <div class="feature-copy">
+        <h2 id="feature-title" class="v2-h2">Ο κλάδος μας</h2>
+        <p class="feature-sub v2-label">ΔΕ Φύλαξη - Πληροφόρηση</p>
+        <p>
+          Ένας από τους παλαιότερους κλάδους της Ελληνικής Δημόσιας Διοίκησης, άρρηκτα συνυφασμένος με την αρχαιολογική
+          υπηρεσία.
+        </p>
+        <p>
+          Ένας κλάδος που ακολουθεί την ιστορία και στο πέρασμα του χρόνου εξελίσσεται άλλοτε αργά κι άλλοτε γοργά όπως
+          ακριβώς και η Δημόσια Διοίκηση.
+        </p>
+        <a class="v2-pill v2-pill--ink" href="/klados/">Γνωρίστε τον κλάδο <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="feature-photo">
+        <Picture
+          src={hephaisteion}
+          alt="Ο ναός του Ηφαίστου στην Αρχαία Αγορά"
+          formats={['avif', 'webp']}
+          width={1600}
+          height={1200}
+          fit="cover"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(min-width: 60rem) 52vw, 92vw"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Useful links: two columns of photo + title -->
+  <section class="links band-light" aria-labelledby="links-title">
+    <div class="v2-wrap">
+      <h2 id="links-title" class="v2-h2">Χρήσιμοι σύνδεσμοι</h2>
+      <ul class="links-grid" role="list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>
+                <span class="links-frame">
+                  <Picture
+                    src={l.image}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    width={720}
+                    height={480}
+                    fit="cover"
+                    widths={[360, 720]}
+                    sizes="(min-width: 48rem) 18rem, 40vw"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="links-label v2-caps">{l.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 · Contact: large heading, email and phone -->
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="v2-wrap contact-grid">
+      <h2 id="contact-title" class="v2-h2">Στείλτε μας ένα μήνυμα<span class="dot">.</span></h2>
+      <div class="contact-body">
+        <p>Στείλτε μας το μήνυμά σας και θα επικοινωνήσουμε το συντομότερο δυνατό.</p>
+        <div class="contact-actions">
+          <a class="v2-pill v2-pill--accent" href={`mailto:${site.email}`}>{site.email}</a>
+          <a class="v2-pill v2-pill--line" href={site.phoneHref}>{site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- Shared on this page ---------- */
+  .dot {
+    color: var(--orange);
+  }
+  .band-light,
+  .band-cream {
+    padding-block: var(--v2-band);
+    background: var(--white);
+    color: var(--slate);
+  }
+  .band-cream {
+    background: var(--v2-cream);
+  }
+  .band-light h2,
+  .band-light h3,
+  .band-cream h2,
+  .band-cream h3 {
+    color: var(--navy);
+  }
+  picture,
+  img {
+    display: block;
+  }
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- 1 · Hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow: hidden;
+    background: var(--v2-blue);
+    color: var(--white);
+  }
+  .hero-photo {
+    position: relative;
+    block-size: 58svh;
+    min-block-size: 20rem;
+  }
+  .hero-photo picture {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-photo img {
+    object-position: 60% 40%;
+  }
+  /* Scrim under the bar; the photo runs into the indigo below. */
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, color-mix(in oklab, var(--navy) 55%, transparent), transparent 30%),
+      linear-gradient(to top, var(--v2-blue), transparent 45%);
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+    margin-block-start: -6rem;
+    padding: 0 var(--gutter) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  /* The motto in very large capitals, as mnbaq.org sets its line. */
+  .hero-title {
+    display: grid;
+    color: var(--white);
+    font-size: clamp(2.75rem, 0.5rem + 7vw, 7.25rem);
+    line-height: 0.95;
+  }
+  .hero-copy > p:not(.hero-status) {
+    max-inline-size: 30rem;
+    font-size: var(--step-3);
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero-status {
+    margin-block-start: clamp(0.5rem, 2vw, 2rem);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero-status .dot {
+    margin-inline-end: 0.4rem;
+    font-size: 0.75em;
+  }
+  .hero :global(.hero-mark) {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      min-block-size: max(40rem, 100svh);
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      block-size: auto;
+    }
+    /* An indigo wash behind the copy, clear over the Acropolis. */
+    .hero-photo::after {
+      background:
+        linear-gradient(to bottom, color-mix(in oklab, var(--navy) 50%, transparent), transparent 25%),
+        linear-gradient(to top, var(--v2-blue), transparent 30%),
+        linear-gradient(
+          to right,
+          var(--v2-blue) 0%,
+          color-mix(in oklab, var(--v2-blue) 88%, transparent) 30%,
+          color-mix(in oklab, var(--v2-blue) 35%, transparent) 58%,
+          transparent 78%
+        );
+    }
+    .hero-copy {
+      margin: 0;
+      padding-block: 9rem clamp(2.5rem, 2rem + 2vw, 4rem);
+      padding-inline: max(var(--gutter), calc((100vw - var(--v2-wrap)) / 2 + var(--gutter)));
+    }
+    /* The wordmark as a graphic, mnbaq.org's MN: huge, run off the
+       right and bottom edges of the band. */
+    .hero :global(.hero-mark) {
+      display: block;
+      position: absolute;
+      inset: auto -4vw -5vw auto;
+      z-index: 0;
+      inline-size: min(58vw, 58rem);
+      opacity: 0.92;
+      max-inline-size: none;
+      block-size: auto;
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-title > span {
+      animation: v2-rise 1s var(--ease) both;
+    }
+    .hero-title > span:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+    .hero-title > span:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+    @keyframes v2-rise {
+      from {
+        translate: 0 0.35em;
+      }
+    }
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      .hero-photo img {
+        animation: v2-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100svh;
+      }
+      @keyframes v2-drift {
+        to {
+          scale: 1.1;
+          translate: 0 5%;
+        }
+      }
+    }
+  }
+
+  /* ---------- 2 · Intro ---------- */
+  .field {
+    background: var(--v2-blue);
+  }
+  .intro {
+    padding-block: var(--v2-band) 0;
+    color: var(--white);
+  }
+  .intro-grid {
+    display: grid;
+    gap: 2rem var(--gutter);
+  }
+  .intro h2 {
+    color: var(--white);
+  }
+  .intro .dot,
+  .values .dot {
+    color: var(--orange);
+  }
+  .intro-text {
+    max-inline-size: 30rem;
+    color: color-mix(in oklab, var(--white) 88%, transparent);
+    font-size: var(--step-ui);
+    line-height: 1.6;
+  }
+  .intro-text strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .intro-quick h3 {
+    margin-block-end: 1rem;
+    color: var(--white);
+  }
+  .intro-quick ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .intro-quick .v2-pill {
+    min-block-size: 2.5rem;
+    font-weight: 500;
+  }
+  @media (min-width: 60rem) {
+    .intro-grid {
+      grid-template-columns: 3fr 6fr 3fr;
+      grid-template-areas: 'text title quick';
+      align-items: start;
+    }
+    .intro h2 {
+      grid-area: title;
+    }
+    .intro-text {
+      grid-area: text;
+      padding-block-start: 0.4rem;
+    }
+    .intro-quick {
+      grid-area: quick;
+    }
+  }
+
+  /* ---------- 3 · Statements ---------- */
+  /* An exhibition wall: four frames of different shapes, staggered. */
+  .values {
+    padding-block: clamp(5rem, 3rem + 6vw, 10rem) var(--v2-band);
+    color: var(--lilac);
+  }
+  .values h2 {
+    color: var(--white);
+  }
+  .values-grid {
+    display: grid;
+    gap: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+  .values-grid a {
+    display: grid;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .values-frame {
+    display: block;
+    margin-block-end: 0.75rem;
+    overflow: hidden;
+  }
+  .values-frame img {
+    transition: scale 0.9s var(--ease);
+  }
+  .values-grid a:hover img {
+    scale: 1.05;
+  }
+  .values h3 {
+    max-inline-size: 18ch;
+    color: var(--white);
+    font-size: clamp(1.625rem, 1rem + 1.8vw, 2.5rem);
+    line-height: 1.05;
+  }
+  .values-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+  }
+  .values-link :global(svg) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--orange);
+    transition: translate 0.3s var(--ease);
+  }
+  .values-grid a:hover .values-link :global(svg) {
+    translate: 0.3rem 0;
+  }
+  @media (min-width: 60rem) {
+    .values-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: 0;
+    }
+    /* The heading over the first frame on the left; the tall second
+       frame rises beside both; the lower pair is offset the other way. */
+    .values h2 {
+      grid-column: 1 / span 6;
+      grid-row: 1;
+      align-self: start;
+      padding-block-end: clamp(2.5rem, 2rem + 2vw, 4rem);
+    }
+    .value:nth-of-type(1) {
+      grid-column: 1 / span 6;
+      grid-row: 2;
+    }
+    .value:nth-of-type(2) {
+      grid-column: 8 / span 5;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+    .value:nth-of-type(3) {
+      grid-column: 2 / span 4;
+      grid-row: 3;
+      margin-block-start: clamp(5rem, 3rem + 4vw, 8rem);
+    }
+    .value:nth-of-type(4) {
+      grid-column: 7 / span 6;
+      grid-row: 3;
+      margin-block-start: clamp(9rem, 4rem + 9vw, 15rem);
+    }
+  }
+  /* The whole field (intro and wall together, so no seam) darkens from
+     blue to navy as it scrolls past, as mnbaq.org's ground changes hue. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .field {
+        animation: v2-dusk linear both;
+        animation-timeline: view();
+        animation-range: contain 15% contain 75%;
+      }
+      @keyframes v2-dusk {
+        to {
+          background-color: var(--navy);
+        }
+      }
+      .values-frame {
+        animation: v2-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+      @keyframes v2-reveal {
+        from {
+          clip-path: inset(18% 0 0 0);
+          translate: 0 3rem;
+        }
+      }
+    }
+  }
+
+  /* ---------- 4 · News ---------- */
+  .news-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .round {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border: 1px solid var(--navy);
+    border-radius: 50%;
+    color: var(--navy);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .round:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .news-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(16rem, 78%);
+    gap: var(--gutter);
+    margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter) 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+  .news-row li {
+    scroll-snap-align: start;
+  }
+  .news-row a {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+  .news-cover {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    margin-block-end: 0.5rem;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .news-cover img {
+    transition: scale 0.8s var(--ease);
+  }
+  .news-cover.is-default {
+    background: var(--v2-blue);
+  }
+  .news-cover.is-default img {
+    object-fit: contain;
+    padding: 18%;
+  }
+  .news-row a:hover .news-cover img {
+    scale: 1.04;
+  }
+  .news-row h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.1;
+  }
+  .news-row a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .news-meta {
+    font-size: var(--step-small);
+    font-weight: 600;
+  }
+  .tag {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid color-mix(in oklab, var(--navy) 30%, transparent);
+    border-radius: var(--r-pill);
+    color: var(--navy);
+  }
+  .news-foot {
+    display: flex;
+    justify-content: end;
+    margin-block-start: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+  @media (min-width: 40rem) {
+    .news-row {
+      grid-auto-columns: minmax(16rem, 45%);
+    }
+  }
+  @media (min-width: 64rem) {
+    .news-head {
+      justify-content: center;
+      position: relative;
+    }
+    .news-head h2 {
+      text-align: center;
+    }
+    .news-head .round {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: 0;
+    }
+    .news-row {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  /* ---------- 5 · Feature ---------- */
+  .feature-grid {
+    display: grid;
+    gap: 2.5rem var(--gutter);
+    align-items: center;
+  }
+  .feature-copy {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    max-inline-size: 32rem;
+  }
+  .feature-copy h2 {
+    margin-block-end: 0.75rem;
+  }
+  .feature-sub {
+    color: var(--orange);
+  }
+  .feature-copy .v2-pill {
+    margin-block-start: 1rem;
+  }
+  .feature-photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  /* Wide: the photograph runs off the right edge of the page. */
+  @media (min-width: 60rem) {
+    .feature-grid {
+      grid-template-columns: 5fr 7fr;
+      column-gap: clamp(3rem, 2rem + 4vw, 7rem);
+      max-inline-size: none;
+      padding-inline: max(var(--gutter), calc((100vw - var(--v2-wrap)) / 2 + var(--gutter))) 0;
+    }
+    .feature-photo {
+      aspect-ratio: 5 / 4;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      .feature-photo img {
+        animation: v2-settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+      @keyframes v2-settle {
+        from {
+          scale: 1.15;
+        }
+      }
+    }
+  }
+
+  /* ---------- 6 · Links ---------- */
+  .links-grid {
+    display: grid;
+    gap: 1.5rem var(--gutter);
+    margin-block-start: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .links-grid a {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid color-mix(in oklab, var(--navy) 18%, transparent);
+    text-decoration: none;
+  }
+  .links-frame {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+  .links-frame img {
+    transition: scale 0.8s var(--ease);
+  }
+  .links-grid a:hover img {
+    scale: 1.05;
+  }
+  .links-label {
+    color: var(--navy);
+    font-size: clamp(1.625rem, 1rem + 1.8vw, 2.5rem);
+    line-height: 1;
+  }
+  .links-grid a:hover .links-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  @media (min-width: 48rem) {
+    .links-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- 7 · Contact ---------- */
+  .contact {
+    padding-block: var(--v2-band);
+    background: var(--v2-blue);
+    color: var(--white);
+  }
+  .contact-grid {
+    display: grid;
+    gap: 2rem var(--gutter);
+    align-items: end;
+  }
+  .contact h2 {
+    color: var(--white);
+    font-size: clamp(2.75rem, 0.75rem + 6vw, 7rem);
+    line-height: 0.95;
+  }
+  .contact-body {
+    display: grid;
+    gap: 1.5rem;
+    max-inline-size: 30rem;
+    font-size: var(--step-3);
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (min-width: 60rem) {
+    .contact-grid {
+      grid-template-columns: 8fr 4fr;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .hero-photo::after {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import caryatids from '../../../assets/images/stock/erechtheion-caryatids.jpg';
+import parthenon from '../../../assets/images/stock/parthenon.jpg';
+import athenaNike from '../../../assets/images/stock/athena-nike.jpg';
+import aegina from '../../../assets/images/stock/aegina-temple-of-aphaia.jpg';
+import RailPhoto from '../../components/RailPhoto.astro';
+
+// Copy set by hand, character for character from content/pages/poioi-eimaste.md:
+// the source is a manifesto of short lines that rendered markdown would flatten.
+
+const same = ['Ίδια δουλειά.', 'Ίδιες ανησυχίες.', 'Ίδιους προβληματισμούς.', 'Ίδια μισθολογικά δεδομένα και', "Ίδιες αγωνίες για το μέλλον."];
+
+const beliefs = [
+  'Πιστεύουμε στη δύναμη της συλλογικής λογικής δράσης.',
+  'Επιζητούμε την αποσύνδεση συνδικαλιστικής και κομματικής πολιτικής οντότητας',
+  'Τολμήσαμε να κάνουμε μια αρχή... με την Ένωση Φυλάκων Αρχαιοτήτων 21.',
+  'Έχουμε στο ενεργητικό μας μία θητεία στην ΠΕΥΦΑ με μία έδρα στο Γενικό Συμβούλιο 2021-2024 και συνεχίζουμε...',
+];
+import Icon from '../../components/Icon.astro';
+---
+
+<Base
+  title="Ποιοι είμαστε"
+  description="Φυλάμε μουσεία και αρχαιολογικούς χώρους κατ’ επαγγελματική επιλογή και απασχολούμαστε όλοι στο Υπουργείο Πολιτισμού και Αθλητισμού."
+>
+  <PageHeader
+    title="Ποιοι είμαστε"
+    images={[
+      { src: caryatids, alt: 'Οι Καρυάτιδες στη νότια πρόσταση του Ερεχθείου, στην Ακρόπολη της Αθήνας', position: '50% 58%' },
+      { src: parthenon, alt: 'Ο Παρθενώνας στην Ακρόπολη της Αθήνας', position: '50% 50%' },
+      { src: athenaNike, alt: 'Ο ναός της Αθηνάς Νίκης στην Ακρόπολη', position: '50% 40%' },
+    ]}
+  />
+
+  <div class="wrap section">
+    <section class="split who" aria-labelledby="who-title">
+      <div class="rail who-intro">
+        <h2 id="who-title">Τι είναι η ΕΦΑ 21;</h2>
+        <p class="lead"><strong>Είμαστε μια ομάδα εργασίας.</strong></p>
+        <p class="lead">
+          <strong>Φυλάμε μουσεία</strong> και αρχαιολογικούς χώρους κατ’ επαγγελματική επιλογή και απασχολούμαστε όλοι
+          στο <strong>Υπουργείο Πολιτισμού και Αθλητισμού.</strong>
+        </p>
+        <div class="who-lines">
+          <p><span class="icon-badge"><Icon name="hourglass" /></span>Επενδύσαμε κόπο και χρόνο με αφορμή τις επιταγές της πολιτείας.</p>
+          <p><span class="icon-badge"><Icon name="cap" /></span>Επιστρέψαμε στα θρανία για δια βίου εκπαίδευση και κατάρτιση,</p>
+          <p><span class="icon-badge"><Icon name="book" /></span>Εμπλουτίσαμε την εργασιακή μας εμπειρία με γνώση.</p>
+        </div>
+      </div>
+
+      <div class="card start">
+        <p class="lead">Ξεκινήσαμε μία μεγάλη προσπάθεια το <strong>2021</strong></p>
+        <div class="start-diff">
+          <p><strong>με διαφορετικές</strong></p>
+          <ul>
+            <li><strong>προσωπικές</strong></li>
+            <li><strong>πολιτικο-ιδεολογικές αναφορές.</strong></li>
+            <li><strong>κοσμοθεωρίες.</strong></li>
+          </ul>
+          <p><strong>με διαφορετικές</strong> θεσμικά σχέσεις εργασίας με το Δημόσιο (Μόνιμοι – ΙΔΑΧ).</p>
+          <p><strong>με διαφορετικούς τρόπους διορισμού αλλά</strong></p>
+        </div>
+        <ul class="rows" role="list">
+          {same.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap section">
+    <ul class="rows rows--lead" role="list">
+      {beliefs.map((line) => <li>{line}</li>)}
+    </ul>
+  </div>
+
+  <div class="wrap section">
+    <div class="split close">
+      <div class="close-text">
+        <p>
+          <strong>Είμαστε μία ένωση</strong>, παλιοί και νέοι, εκείνοι που ήρθαν πρόσφατα κι όλοι εκείνοι που ψήφισαν,
+          συμμετείχαν ή εκφράστηκαν από όλες τις ενεργές συνδικαλιστικές παρατάξεις του κλάδου και σεβόμαστε ό,τι
+          μπόρεσαν να προσφέρουν.
+        </p>
+        <p>
+          <strong
+            >Στοχεύουμε στην διατήρηση του Δημόσιου χαρακτήρα του κλάδου μας και εκλαμβάνουμε την συμμετοχή μας στο
+            Γενικό Συμβούλιο της ΠΕΥΦΑ ως υπηρεσία τον κοινό στόχο όλων των συνδικαλιστικών παρατάξεων στον κλάδο μας.</strong
+          >
+        </p>
+        <p>
+          Είμαστε αντίθετοι με το παραδοσιακό παιχνίδι της στείρας και περιττής αντιπαράθεσης για την διατήρηση μιας
+          χρόνιας παθογένειας.
+        </p>
+      </div>
+      <div class="rail close-end">
+        <RailPhoto src={aegina} shape="landscape" position="50% 55%" />
+        <p class="lead vision">Είμαστε οραματιστές μιας άλλης προσέγγισης στη λειτουργία του σωματείου μας.</p>
+        <a class="button button--quiet" href="/enosi/theseis/">
+          Οι θέσεις μας
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 12">
+            <path d="M0 6h22m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</Base>
+
+<style>
+  /* Opening: the manifesto in the rail, the 2021 group in the body. */
+  .who-intro {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .who-intro h2 {
+    margin-block-end: 0.5rem;
+  }
+  .who-lines {
+    display: grid;
+    gap: 0.875rem;
+    max-inline-size: var(--measure);
+    margin-block-start: 1.25rem;
+  }
+  .who-lines p {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .start {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+  .start-diff {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  /* Closing: the vision in the rail, the text in the body. */
+  .close-text {
+    display: grid;
+    gap: 1.1em;
+    max-inline-size: var(--measure);
+  }
+  .close-end {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+  .vision {
+    max-inline-size: 26ch;
+    font-size: var(--step-1);
+    line-height: 1.2;
+    letter-spacing: var(--track-tight);
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+/**
+ * The contact band that closes the homepage: a full-width navy band like
+ * .panel, its copy in the bands' column. Orange is the accent only (the
+ * heading rule, the icons), never the ground. There is no form: email and phone are two rounded white
+ * buttons with icons, the social icons sit below them.
+ *
+ * Optional `backdrop` slot: a decorative layer (e.g. a faded photograph)
+ * placed behind the band; the page styles it.
+ */
+import { site } from '../data/site';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+// Defaults are the block the old site repeated under every inner page, verbatim.
+const {
+  title = 'Στείλτε μας μήνυμα.',
+  text = 'Επικοινωνήστε μαζί μας για να μάθετε περισσότερα για τους στόχους μας.',
+} = Astro.props;
+---
+
+<section class="contact" aria-labelledby="contact-title">
+  <slot name="backdrop" />
+  <div class="contact-panel">
+    <div class="contact-intro">
+      <h2 id="contact-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="contact-actions">
+      <ul class="contact-links" role="list">
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="m4 7.5 8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span><span class="visually-hidden">Email: </span>{site.email}</span>
+          </a>
+        </li>
+        <li>
+          <a href={site.phoneHref}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <path
+                d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"></path>
+            </svg>
+            <span><span class="visually-hidden">Τηλέφωνο: </span>{site.phone}</span>
+          </a>
+        </li>
+      </ul>
+      <SocialLinks class="contact-social" />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Containing block for a backdrop; no z-index, so a backdrop at z-index -1
+     still paints under the footer card that follows. */
+  .contact {
+    position: relative;
+  }
+  .contact-panel {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem) var(--split-gap);
+    padding: clamp(3rem, 2rem + 3vw, 4.5rem) var(--band-inline);
+    background: var(--surface);
+    color: var(--lilac);
+  }
+  .contact-intro {
+    display: grid;
+    gap: 0.75rem;
+  }
+  h2 {
+    color: var(--white);
+    font-size: var(--step-1);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  /* The same short orange rule as every band's section title. */
+  h2::after {
+    content: '';
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 3px;
+    margin-block-start: clamp(0.875rem, 0.75rem + 0.4vw, 1.125rem);
+    background: var(--orange);
+  }
+  .contact-intro p {
+    max-inline-size: 30rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .contact-actions {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 3rem;
+    padding: 0.6rem 1.25rem 0.6rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .contact-links svg {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--orange);
+    transition: color 0.25s var(--ease);
+  }
+  .contact-links a:hover {
+    background: var(--orange);
+    color: var(--navy);
+  }
+  .contact-links a:hover svg {
+    color: var(--navy);
+  }
+
+  /* Social icons: the footer's discs, orange on hover. */
+  .contact-actions :global(.contact-social) {
+    --social-hover-bg: var(--orange);
+    --social-hover-fg: var(--navy);
+  }
+
+  @media (min-width: 60rem) {
+    .contact-panel {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+    }
+    .contact-actions {
+      justify-items: end;
+    }
+    .contact-links,
+    .contact-actions :global(.contact-social) {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .contact-panel,
+    .contact-links a {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

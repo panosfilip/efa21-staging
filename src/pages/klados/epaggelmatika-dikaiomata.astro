@@ -1,0 +1,108 @@
+---
+/**
+ * Επαγγελματικά δικαιώματα — "Η Ιστορία." and then the dossier: the four
+ * numbered posts of the chronicle, in order. The copy is set by hand, character
+ * for character from content/pages/epaggelmatika-dikaiwmata.md, because its
+ * last sentence introduces the dossier and has to sit with it.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Prose from '../../components/Prose.astro';
+import PostList from '../../components/PostList.astro';
+import RailPhoto from '../../components/RailPhoto.astro';
+import type { IconName } from '../../components/Icon.astro';
+import { getPosts, postExcerpt, type Post } from '../../lib/posts';
+// Stock photograph; source in assets/images/stock/credits.json.
+import olympia from '../../../assets/images/stock/olympia.jpg';
+import hephaisteion from '../../../assets/images/stock/hephaisteion.jpg';
+import epidaurus from '../../../assets/images/stock/epidaurus.jpg';
+import stoa from '../../../assets/images/stock/stoa-of-attalos.jpg';
+import corinth from '../../../assets/images/stock/corinth-temple-of-apollo.jpg';
+
+// One icon per step of the dossier: ΟΕΕΚ committee, ministry committee,
+// the IEK graduates' positions, the draft decree still waiting.
+const stepIcons: IconName[] = ['people', 'landmark', 'cap', 'hourglass'];
+// The dossier: titles begin "1." … "4."; that number is the order (it is also oldest first).
+const step = (post: Post) => Number(post.data.title.match(/^\s*(\d+)\./)?.[1] ?? Infinity);
+const dossier = (await getPosts())
+  .filter((post) => post.data.categories.some((c) => c.slug === 'professional-rights'))
+  .sort((a, b) => step(a) - step(b) || a.data.date.valueOf() - b.data.date.valueOf())
+  .map((post) => ({ ...post, data: { ...post.data, excerpt: postExcerpt(post) } }));
+---
+
+<Base
+  title="Επαγγελματικά δικαιώματα"
+  description="Πάνε δέκα και πλέον χρόνια που ο κλάδος έφτασε στο παρά 1΄ της κατοχύρωσης επαγγελματικών δικαιωμάτων μέσω Προεδρικού Διατάγματος."
+>
+  <PageHeader
+    title="Επαγγελματικά δικαιώματα"
+    images={[
+      { src: olympia, alt: 'Οι κίονες του Φιλιππείου στην Αρχαία Ολυμπία', position: '50% 30%' },
+      { src: hephaisteion, alt: 'Ο ναός του Ηφαίστου (Θησείο) στην Αρχαία Αγορά της Αθήνας', position: '50% 45%' },
+      { src: epidaurus, alt: 'Το αρχαίο θέατρο της Επιδαύρου', position: '50% 50%' },
+    ]}
+  />
+
+  <div class="wrap section">
+    <section class="split" aria-labelledby="history-title">
+      <div class="rail sticky">
+        <h2 id="history-title">Η Ιστορία.</h2>
+        <RailPhoto src={stoa} position="50% 50%" />
+      </div>
+      <Prose>
+        <p>
+          Πάνε δέκα και πλέον χρόνια που ο κλάδος έφτασε στο παρά 1΄ της κατοχύρωσης επαγγελματικών δικαιωμάτων μέσω
+          Προεδρικού Διατάγματος.
+        </p>
+        <p>
+          <strong>Το Π.Δ. υπό μορφή σχεδίου εξακολουθεί να βρίσκεται σκόπιμα ή μη, στο συρτάρι της λήθης.</strong>
+        </p>
+        <p>
+          Η έναρξη ειδικότητας Φύλακας Μουσείων και Αρχαιολογικών Χώρων των Ι.Ε.Κ. άνοιξε διάπλατα το δρόμο προς την
+          νέα αναβάθμιση του κλάδου, αντίστοιχη του 1996.
+        </p>
+        <p>
+          Κερδισμένοι όλοι αφού οι εν υπηρεσία αρχαιοφύλακες, κατά τον χρόνο έκδοσης του σχετικού Π.Δ., θα λάμβαναν
+          αυτοδίκαια τα ίδια επαγγελματικά δικαιώματα με τους αποφοίτους Ι.Ε.Κ.
+        </p>
+        <p><em>Πώς θα γινόταν αυτό;</em></p>
+        <p>
+          Μέσω μεταβατικής διάταξης προσαρμογής. Όταν θεσμοθετείται το επαγγελματικό δικαίωμα μιας επαγγελματικής
+          ομάδας, αυτή «κλείνει» για το μέλλον, ποτέ για το παρελθόν.
+        </p>
+        <p><strong>Η πρόκληση του νέου όμως</strong></p>
+        <p><strong>τρόμαξε τους εμπλεκόμενους κοινωνικούς εταίρους.</strong></p>
+        <p>
+          Η σύγκρουση παλιάς και νέας γενιάς, που <em>δεν εκφράστηκε</em> ποτέ ανοιχτά αλλά δούλεψε υπόγεια, προκάλεσε
+          έντεχνες καθυστερήσεις στις εξελισσόμενες διαδικασίες με συνέπεια να μας προλάβει το πρώτο μνημόνιο και οι
+          επιταγές ανοίγματος κλειστών επαγγελμάτων.
+        </p>
+      </Prose>
+    </section>
+  </div>
+
+  <div class="dossier-wrap">
+    <section class="panel split dossier" aria-labelledby="dossier-title">
+      <div class="rail sticky">
+        <h2 id="dossier-title">
+          Το χρονικό σειράς θεσμικών ενεργειών για την Αναγνώριση Επαγγελματικών Δικαιωμάτων της ειδικότητας «Φύλακας
+          Μουσείων και Αρχαιολογικών Χώρων» σε 4 βήματα.
+        </h2>
+        <RailPhoto src={corinth} shape="landscape" position="45% 60%" />
+      </div>
+      <PostList posts={dossier} level="h3" showCategory={false} showExcerpt steps={stepIcons} />
+    </section>
+  </div>
+
+</Base>
+
+<style>
+  /* A sentence, not a label: one step below the section headings. */
+  .dossier h2 {
+    max-inline-size: 30ch;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    letter-spacing: var(--track);
+    text-wrap: pretty;
+  }
+</style>

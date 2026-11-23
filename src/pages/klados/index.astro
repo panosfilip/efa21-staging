@@ -1,0 +1,305 @@
+---
+/**
+ * Ο κλάδος μας — introduction, then the history of the branch as a vertical
+ * timeline (1939 → today). The copy is set by hand, character for character
+ * from content/pages/o-klados-mas.md (typos and spacing included): the
+ * timeline needs structure the rendered markdown cannot give.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Prose from '../../components/Prose.astro';
+// Stock photograph; source in assets/images/stock/credits.json.
+import mycenae from '../../../assets/images/stock/mycenae.jpg';
+import knossos from '../../../assets/images/stock/knossos.jpg';
+import tholos from '../../../assets/images/stock/delphi-tholos.jpg';
+import delphiTheatre from '../../../assets/images/stock/delphi-theatre.jpg';
+import { Picture } from 'astro:assets';
+
+---
+
+<Base
+  title="Ο κλάδος μας"
+  description="Ένας από τους παλαιότερους κλάδους της Ελληνικής Δημόσιας Διοίκησης, άρρηκτα συνυφασμένος με την αρχαιολογική υπηρεσία."
+>
+  <PageHeader
+    title="Ο κλάδος μας"
+    images={[
+      { src: mycenae, alt: 'Ο ταφικός περίβολος και τα κυκλώπεια τείχη στις Μυκήνες', position: '50% 30%' },
+      { src: knossos, alt: 'Η βόρεια είσοδος του ανακτόρου της Κνωσού με την τοιχογραφία του ταύρου', position: '50% 45%' },
+      { src: tholos, alt: 'Η Θόλος στο ιερό της Αθηνάς Προναίας στους Δελφούς', position: '50% 55%' },
+    ]}
+  />
+
+  <div class="wrap section klados">
+    <section class="block" aria-labelledby="intro-title">
+      <!-- The span only keeps the hyphen from starting the second line. -->
+      <h2 id="intro-title"><span class="keep">ΔΕ Φύλαξη -</span> Πληροφόρηση</h2>
+      <Prose>
+        <p>
+          Ένας από τους παλαιότερους κλάδους της Ελληνικής Δημόσιας Διοίκησης, άρρηκτα συνυφασμένος με την
+          αρχαιολογική υπηρεσία.
+        </p>
+        <p>
+          Ένας κλάδος που ακολουθεί την ιστορία και στο πέρασμα του χρόνου εξελίσσεται άλλοτε αργά κι άλλοτε γοργά
+          όπως ακριβώς και η Δημόσια Διοίκηση.
+        </p>
+      </Prose>
+    </section>
+
+    <!-- One wide photograph between the introduction and the history. -->
+    <Picture
+      class="wide-photo"
+      src={delphiTheatre}
+      alt="Το αρχαίο θέατρο των Δελφών και η κοιλάδα του Πλειστού"
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1920]}
+      sizes="(min-width: 80rem) 76rem, 92vw"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="block">
+        <h2 id="history-title">Ιστορικά στοιχεία</h2>
+        <Prose>
+          <p>Υπηρετούν σ’ αυτόν άνθρωποι Υποχρεωτικής και προοδευτικά Δευτεροβάθμιας Εκπαίδευσης.</p>
+        </Prose>
+      </div>
+
+      <ol class="timeline" role="list">
+        <li>
+          <h3>1939</h3>
+          <div class="entry">
+            <Prose>
+              <p>
+                Μια σύντομη ματιά στον Δ.Κ.Ν. – Ρ. (Διαρκή Κώδικα Νομοθεσίας - Ραπτάρχη) για του λόγου το αληθές:
+              </p>
+              <p>
+                Προπολεμικά, στον ΑΝΑΓΚ.ΝΟΜΟ υπ’ αριθ. 1947 της 8 Αυγ./6 Σεπτ. 1939 (ΦΕΚ Α΄366) «Περί οργανώσεως
+                Υπηρεσίας Αρχαιοτήτων και Ιστορικών Μνημείων του Κράτους». Υπάρχουν τρεις τάξεις αρχαιοφυλάκων.
+              </p>
+              <p>
+                Εσωτερική ιεραρχία, κατανομή θέσεων Αρχιφυλάκων, μισθολογική διαβάθμιση, στολή που παρέχεται
+                ετησίως και αποζημίωση για την απασχόληση κατά τις Κυριακές και αργίες.
+              </p>
+            </Prose>
+          </div>
+        </li>
+
+        <li>
+          <h3>1996</h3>
+          <div class="entry">
+            <Prose>
+              <p>
+                Ο κλάδος έχει ως προσόν διορισμού την κτήση τίτλου Μέσης Εκπαίδευσης, μετονομαζόμενης ΔΕ αργότερα
+                και αποκτά μία ιδιάζουσα σχέση με τον Ο.Π.Α.Π.
+              </p>
+              <p>
+                Η "τύχη" μίλησε στους Υ.Ε. υπηρετούντες του κλάδου αφού με το άρθρο 9 του Νόμου 2433/96 - Ρύθμιση
+                Θεμάτων ΟΠΑΠ και άλλες Διατάξεις - θεσπίστηκαν κριτήρια κατάταξης αυτών στην εκπαιδευτική κατηγορία
+                ΔΕ, με ό,τι αυτό σήμαινε μισθολογικά και συνταξιοδοτικά.
+              </p>
+              <p>
+                <strong>Το παράδοξο:</strong> οι απαιτήσεις της δουλειάς στον κλάδο αυξάνονται ενώ οι προκηρύξεις
+                προσλήψεων μόνιμου προσωπικού ολοένα και μειώνονται.
+              </p>
+            </Prose>
+          </div>
+        </li>
+
+        <li>
+          <h3>2003</h3>
+          <div class="entry">
+            <Prose>
+              <p>
+                Μια δεκαετία περίπου μετά την αναβάθμιση των ΥΕ σε ΔΕ, ο κλάδος κάνει το ντεμπούτο του
+                εκπαιδευτικά, στα Δημόσια Ινστιτούτα Επαγγελματικής Κατάρτισης της χώρας, κατ’ επιταγή
+                εκπαιδευτικών επιταγών της Ευρωπαϊκής Ένωσης.
+              </p>
+              <p>
+                Με την οργάνωση και λειτουργία της ειδικότητας "Φύλακας Μουσείων και Αρχαιολογικών Χώρων" στα
+                Δημόσια Ι.Ε.Κ. της χώρας, ο κλάδος αναβαθμίζεται εκ νέου εκπαιδευτικά και λειτουργεί αναπτυξιακά
+                υπό το πρίσμα της οικονομοτεχνικής διασύνδεσης πολιτιστικού τουρισμού κι εθνικής οικονομίας.
+              </p>
+            </Prose>
+          </div>
+        </li>
+
+        <li>
+          <h3>2009</h3>
+          <div class="entry">
+            <Prose>
+              <p>
+                Με την προκήρυξη μόνιμου προσωπικού φύλαξης αρχαιοτήτων του ΥΠ.ΠΟ.Α. 2Κ/2009, η Ελληνική Πολιτεία
+                υλοποιεί το αυτονόητο των θεσμικών επιλογών της και των δεσμεύσεών της στο Ενωσιακό Δίκαιο ενώ από
+                το 2012 κι εντεύθεν, περιορίζονται δραστικά οι πελατειακές σχέσεις απασχόλησης στον κλάδο, που δεν
+                εξαιρείται διαχρονικά των παθογενειών της Ελληνικής Δημόσιας Διοίκησης.
+              </p>
+              <p>
+                <strong>ΑΣΕΠ και Προσοντολόγιο Ελληνικού Δημοσίου</strong> (Άρθρο 17 Π.Δ. 50 + Ν. 2190/1994) θωρακίζουν
+                την θέση του κλάδου στις προκηρύξεις πρόσληψης προσωπικού του Ελληνικού Δημοσίου.
+              </p>
+            </Prose>
+          </div>
+        </li>
+
+        <li>
+          <h3>Σήμερα</h3>
+          <div class="entry">
+            <Prose>
+              <ul>
+                <li>
+                  Υπηρετούμε σ’ ένα κλάδο τυπικής εκπαιδευτικής βαθμίδας 5, Εθνικού Πλαισίου Προσόντων, με μεικτό
+                  εκπαιδευτικά επίπεδο τυπικών προσόντων υπαλλήλων.
+                </li>
+                <li>
+                  Έναν ιδιαίτερο κλάδο επαγγελματικής απασχόλησης που δραστηριοποιείται κατά κύριο λόγο στο Δημόσιο
+                  Τομέα.
+                </li>
+                <li>
+                  Πλήρως αναγνωρισμένο κλάδο, μέσω προσοντολογίου Δημοσίου, που στερείται ωστόσο διαχρονικά, της
+                  τυπικής κατοχύρωσης των επαγγελματικών δικαιωμάτων της ειδικότητας.
+                </li>
+              </ul>
+              <p>
+                Υπηρετούμε, στο πλαίσιο ενός φορέα που δεν τρέχει τις εξελίξεις στον κλάδο αλλά <strong
+                  >τις αποδέχεται νομοτελειακά</strong
+                >
+              </p>
+              <p><strong>και συμβιβάζεται.</strong></p>
+              <p>
+                Συχνά ο φορέας αναφοράς μας, το Υπουργείο Πολιτισμού, κάνει πως δεν "αντιλαμβάνεται" ότι το
+                διακύβευμα ενός κύριου στόχου της αρχαιολογικής υπηρεσίας, η <strong
+                  >φύλαξη αρχαιοτήτων, έχει αδιαπραγμάτευτο Δημόσιο χαρακτήρα και Συνταγματική περιβολή, όπως όλη η
+                  αρχαιολογική υπηρεσία.</strong
+                >
+              </p>
+              <p>Συχνά μοιάζει το ΥΠ.ΠΟ. να σφάλλει, να αργεί.</p>
+              <p><strong>Για αυτό ενεργοποιούμαστε εδώ... πιο γρήγορα!</strong></p>
+              <p><strong>Δραστικά και εξω-κομματικά.</strong></p>
+              <p>Για να διεκδικήσουμε ό,τι μας αναλογεί.</p>
+              <p>
+                Για να θυμίσουμε εμφατικά στο ΥΠ.ΠΟ. πως οφείλει να σχεδιάζει την πολιτική του, στο πλαίσιο της
+                θεσμικής πραγματικότητας του διαχρονικά Δημόσιου χαρακτήρα του κλάδου.
+              </p>
+            </Prose>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+</Base>
+
+<style>
+  .klados {
+    /* Left column (headings, years) and the space between it and the text. */
+    /* The site's 5fr / 7fr split, as a length the timeline can share. */
+    --rail: calc((100% - var(--rail-gap)) * 5 / 12);
+    --rail-gap: var(--split-gap);
+    --dot: 0.625rem;
+    --indent: 1.5rem;
+  }
+
+  .block {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .history {
+    margin-block-start: var(--section);
+  }
+  .klados :global(.wide-photo) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    margin-block-start: var(--section);
+    object-fit: cover;
+    object-position: 30% 65%;
+    border-radius: var(--r-md);
+    background: var(--paper);
+  }
+  @media (min-width: 48rem) {
+    .klados :global(.wide-photo) {
+      aspect-ratio: 21 / 8;
+    }
+  }
+  .keep {
+    white-space: nowrap;
+  }
+
+  /* Timeline: one continuous rule, a dot per entry. The year is the heading. */
+  .timeline {
+    margin-block-start: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .timeline > li {
+    position: relative;
+    padding-inline-start: var(--indent);
+    padding-block-end: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+    border-inline-start: 1px solid var(--rule);
+  }
+  .timeline > li:last-child {
+    padding-block-end: 0;
+  }
+  h3 {
+    position: relative;
+    margin-block-end: 0.9rem;
+    font-size: var(--step-1);
+    font-variant-numeric: tabular-nums;
+  }
+  /* The dot sits on the rule, level with the year. */
+  h3::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(0.525em - var(--dot) / 2);
+    inset-inline-start: calc(-1 * var(--indent) - 0.5px);
+    inline-size: var(--dot);
+    block-size: var(--dot);
+    border-radius: 50%;
+    background: var(--orange);
+    translate: -50% 0;
+  }
+
+  @media (min-width: 60rem) {
+    .block {
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      gap: var(--rail-gap);
+      align-items: start;
+    }
+    .block h2 {
+      /* Aligns the heading's first line with the first line of the text. */
+      margin-block-start: -0.1em;
+    }
+
+    .timeline > li {
+      display: grid;
+      grid-template-columns: calc(var(--rail) + var(--rail-gap) / 2) minmax(0, 1fr);
+      align-items: start;
+      padding: 0;
+      border: 0;
+    }
+    .entry {
+      padding-inline-start: calc(var(--rail-gap) / 2);
+      padding-block-end: clamp(3rem, 2rem + 3vw, 5rem);
+      border-inline-start: 1px solid var(--rule);
+    }
+    .timeline > li:last-child .entry {
+      padding-block-end: 0;
+    }
+    h3 {
+      /* Each year stays in view while its entry is read. */
+      position: sticky;
+      inset-block-start: var(--sticky-top);
+      margin-block-end: 0;
+    }
+    h3::after {
+      inset-inline-start: calc(100% + 0.5px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    h3::after {
+      background: CanvasText;
+    }
+  }
+</style>

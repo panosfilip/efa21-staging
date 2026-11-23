@@ -1,0 +1,178 @@
+{
+  "_note": "Stock photographs used on the site. Unsplash License and Pexels License: free for commercial use, no attribution required. Keep this file so the source of each image can be traced.",
+  "images": [
+    {
+      "file": "acropolis-golden-hour.jpg",
+      "subject": "Η Ακρόπολη της Αθήνας στη χρυσή ώρα",
+      "source": "https://unsplash.com/photos/acropolis-of-athens-at-golden-hour-yqBvJJ8jGBQ",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "parthenon.jpg",
+      "subject": "Ο Παρθενώνας",
+      "source": "https://unsplash.com/photos/view-of-brown-ruin-during-daytime-ilQmlVIMN4c",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "athena-nike.jpg",
+      "subject": "Ο ναός της Αθηνάς Νίκης",
+      "source": "https://unsplash.com/photos/temple-of-athena-nike-marble-columns-IooHbXUfOeA",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "delphi-tholos.jpg",
+      "subject": "Η Θόλος των Δελφών",
+      "source": "https://www.pexels.com/photo/5792818/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "epidaurus.jpg",
+      "subject": "Το αρχαίο θέατρο της Επιδαύρου",
+      "source": "https://www.pexels.com/photo/6343904/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "erechtheion-caryatids.jpg",
+      "subject": "Η πρόσταση των Καρυάτιδων στο Ερέχθειο, Ακρόπολη Αθηνών",
+      "source": "https://www.pexels.com/photo/26747459/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "sounion.jpg",
+      "subject": "Ο ναός του Ποσειδώνα στο Σούνιο",
+      "source": "https://www.pexels.com/photo/35269432/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "olympia.jpg",
+      "subject": "Το Φιλιππείο στην Αρχαία Ολυμπία",
+      "source": "https://www.pexels.com/photo/39074854/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "knossos.jpg",
+      "subject": "Το ανάκτορο της Κνωσού – βόρεια είσοδος με την τοιχογραφία του ταύρου",
+      "source": "https://www.pexels.com/photo/19930011/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "mycenae.jpg",
+      "subject": "Μυκήνες – ταφικός περίβολος και κυκλώπεια τείχη (όχι η Πύλη των Λεόντων)",
+      "source": "https://unsplash.com/photos/izgMwZ3Xrow",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "hephaisteion.jpg",
+      "subject": "Ο ναός του Ηφαίστου (Θησείο) στην Αρχαία Αγορά της Αθήνας",
+      "source": "https://www.pexels.com/photo/32312511/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "delos.jpg",
+      "subject": "Ο αρχαιολογικός χώρος της Δήλου με τον Κύνθο στο βάθος",
+      "source": "https://www.pexels.com/photo/32175644/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "acropolis-museum.jpg",
+      "subject": "Το Μουσείο Ακρόπολης – αίθουσα του Παρθενώνα",
+      "source": "https://unsplash.com/photos/3CD5LEvep3k",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "museum-sculpture.jpg",
+      "subject": "Αρχαίες μαρμάρινες κεφαλές σε αίθουσα μουσείου",
+      "source": "https://www.pexels.com/photo/4890543/",
+      "license": "Pexels License"
+    },
+    {
+      "file": "lindos.jpg",
+      "subject": "Η ακρόπολη της Λίνδου – ο ναός της Αθηνάς Λινδίας, Ρόδος",
+      "source": "https://unsplash.com/photos/pSYOjfuAQDg",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "stoa-of-attalos.jpg",
+      "subject": "Η Στοά του Αττάλου στην Αρχαία Αγορά της Αθήνας",
+      "source": "https://unsplash.com/photos/aCXNBqq6KbA",
+      "photographer": "Artem R",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "corinth-temple-of-apollo.jpg",
+      "subject": "Ο ναός του Απόλλωνα στην Αρχαία Κόρινθο",
+      "source": "https://unsplash.com/photos/nESI7TqYBto",
+      "photographer": "Constantinos Kollias",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "delphi-theatre.jpg",
+      "subject": "Το αρχαίο θέατρο των Δελφών",
+      "source": "https://unsplash.com/photos/SgQJoLH1PU8",
+      "photographer": "Saara Sanamo",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "olympieion-athens.jpg",
+      "subject": "Ο ναός του Ολυμπίου Διός στην Αθήνα",
+      "source": "https://unsplash.com/photos/AzxZ3a2Ybnk",
+      "photographer": "Athens at a Glance",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "aegina-temple-of-aphaia.jpg",
+      "subject": "Ο ναός της Αφαίας στην Αίγινα",
+      "source": "https://unsplash.com/photos/5ey-eDJLU-w",
+      "photographer": "Sotirios T. Kokkinos",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "roman-agora-athens.jpg",
+      "subject": "Η Ρωμαϊκή Αγορά της Αθήνας",
+      "source": "https://unsplash.com/photos/cLSSPR5mGXE",
+      "photographer": "Soyoung HAN",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "mystras.jpg",
+      "subject": "Η Μονή Παντάνασσας στον Μυστρά",
+      "source": "https://unsplash.com/photos/9QsMNB4f9LY",
+      "photographer": "Sheila C",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "dodona-theatre.jpg",
+      "subject": "Το αρχαίο θέατρο της Δωδώνης",
+      "source": "https://unsplash.com/photos/FXcCUp9h7sk",
+      "photographer": "Nikos Kavvadias",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "kos-agora.jpg",
+      "subject": "Η αρχαία αγορά της Κω",
+      "source": "https://unsplash.com/photos/v4xc0Yd1bNc",
+      "photographer": "Krzysztof",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "phaistos-disc.jpg",
+      "subject": "Ο Δίσκος της Φαιστού στο Αρχαιολογικό Μουσείο Ηρακλείου",
+      "source": "https://unsplash.com/photos/xI2oK08w7Yc",
+      "photographer": "Island Hopper Crete",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "heraklion-museum.jpg",
+      "subject": "Η αίθουσα γλυπτών του Αρχαιολογικού Μουσείου Ηρακλείου",
+      "source": "https://unsplash.com/photos/h_IvCiWrH_M",
+      "license": "Unsplash License"
+    },
+    {
+      "file": "philippi.jpg",
+      "subject": "Ο αρχαιολογικός χώρος των Φιλίππων",
+      "source": "https://unsplash.com/photos/yfKoBMCiyME",
+      "photographer": "Magdalena Zofia Kmieck",
+      "license": "Unsplash License"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+---
+/**
+ * Breadcrumbs for inner pages, at the top of PageHeader. The trail is derived
+ * from the navigation tree: Αρχική › group › page. A group is linked to its
+ * first page (none of the groups has a page of its own) and is left out when
+ * that first page is the current one. Pages outside the tree (posts) pass
+ * their `parents`. The current page closes the trail, unlinked. Also emits a
+ * schema.org BreadcrumbList.
+ */
+import { primaryNav, isGroup, type NavLink } from '../data/nav';
+
+interface Props {
+  /** Label of the current page (its h1). */
+  current: string;
+  /** Crumbs between Αρχική and the current page, for pages not in the nav tree. */
+  parents?: NavLink[];
+}
+
+const { current, parents } = Astro.props;
+const path = Astro.url.pathname;
+
+function fromNav(): NavLink[] {
+  for (const item of primaryNav) {
+    if (!isGroup(item)) continue;
+    if (!item.children.some((c) => c.href === path)) continue;
+    const first = item.children[0];
+    return first.href === path ? [] : [{ label: item.label, href: first.href }];
+  }
+  return [];
+}
+
+const trail: NavLink[] = [{ label: 'Αρχική', href: '/' }, ...(parents ?? fromNav())];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...trail, { label: current, href: path }].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, Astro.site ?? Astro.url).href,
+  })),
+};
+---
+
+<nav class="crumbs" aria-label="Διαδρομή">
+  <ol role="list">
+    {
+      trail.map((c) => (
+        <li>
+          <a href={c.href}>{c.label}</a>
+        </li>
+      ))
+    }
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .crumbs {
+    color: var(--sky);
+    font-size: var(--step-small);
+    line-height: 1.4;
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+  }
+  li {
+    min-inline-size: 0;
+  }
+  li + li::before {
+    /* Not read out: the list already says where one crumb ends. */
+    content: '/';
+    content: '/' / '';
+    margin-inline-end: 0.5rem;
+    color: var(--rule);
+  }
+  a {
+    color: var(--lilac);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  [aria-current='page'] {
+    max-inline-size: 40ch;
+    overflow: hidden;
+    color: var(--white);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

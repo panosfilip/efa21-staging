@@ -1,0 +1,178 @@
+---
+/**
+ * The top of every inner page: a full-width --surface band that runs up under
+ * the fixed header, with the title in the same centred column as the bands
+ * below (--band-inline) and the photographs crossfading on the far side.
+ * Breadcrumbs at the top of the band, then the title at the bottom, optional
+ * lead, optional meta (below the title — no eyebrows). No buttons here (client).
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+import HeroSlides, { type Slide } from './HeroSlides.astro';
+import type { NavLink } from '../data/nav';
+
+interface Props {
+  title: string;
+  lead?: string;
+  /** Photographs that crossfade; the first is the LCP image. */
+  images?: Slide[];
+  /** Breadcrumbs between Αρχική and this page, for pages outside the nav tree. */
+  parents?: NavLink[];
+  /** Close the title with the logo's orange full stop. Off for titles ending in ; or ! */
+  dot?: boolean;
+  /** Long titles (posts): one step smaller, on a wider measure. */
+  compact?: boolean;
+}
+
+const { title, lead, images = [], parents, dot = true, compact = false } = Astro.props;
+const hasImage = images.length > 0;
+---
+
+<header class:list={['page-head', { 'has-image': hasImage, 'is-compact': compact }]}>
+  {
+    hasImage && (
+      <HeroSlides
+        slides={images}
+        imgClass="page-head-bg"
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 60rem) 60vw, 100vw"
+      />
+    )
+  }
+  <div class="page-head-inner">
+    <Breadcrumbs current={title} parents={parents} />
+    <h1>{title}{dot && <span class="dot">.</span>}</h1>
+    {lead && <p class="page-head-lead">{lead}</p>}
+    {Astro.slots.has('meta') && <div class="page-head-meta"><slot name="meta" /></div>}
+  </div>
+</header>
+
+<style>
+  .page-head {
+    position: relative;
+    isolation: isolate;
+    padding-block-start: var(--header-space);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  /* Breadcrumbs at the top, the title block at the bottom. */
+  .page-head-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: clamp(0.875rem, 0.7rem + 0.6vw, 1.25rem);
+    padding-block: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+    padding-inline: var(--band-inline);
+  }
+
+  .page-head-inner > :global(.crumbs) {
+    margin-block-end: auto;
+    padding-block-end: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  }
+
+  h1 {
+    max-inline-size: 22ch;
+    font-size: var(--step-display);
+    overflow-wrap: anywhere;
+  }
+  .is-compact h1 {
+    max-inline-size: 38ch;
+    font-size: var(--step-1);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+  .page-head-lead {
+    max-inline-size: 38rem;
+    color: var(--white);
+    font-size: var(--step-3);
+    line-height: 1.5;
+  }
+  .page-head-meta {
+    color: var(--sky);
+    font-size: var(--step-small);
+  }
+
+  /* Photograph: on small screens it fills the top of the band, under the
+     header bar, and fades down into solid --surface where the copy starts, so
+     the band ends on navy and the title never sits on the picture. On wide
+     screens it is the far side of the band, through a sideways fade. */
+  .page-head {
+    --photo: 22rem;
+  }
+  .page-head > :global(.hero-slides) {
+    inset: 0 0 auto;
+    block-size: var(--photo);
+  }
+  .has-image::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    block-size: calc(var(--photo) + 1px);
+    /* Eased (smoothstep) stops: no visible edge where the fade starts or ends. */
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--surface) 60%, transparent) 0%,
+      color-mix(in oklab, var(--surface) 44%, transparent) 6%,
+      color-mix(in oklab, var(--surface) 26%, transparent) 12%,
+      color-mix(in oklab, var(--surface) 11%, transparent) 18%,
+      transparent 24%,
+      transparent 36%,
+      color-mix(in oklab, var(--surface) 4%, transparent) 44%,
+      color-mix(in oklab, var(--surface) 16%, transparent) 52%,
+      color-mix(in oklab, var(--surface) 32%, transparent) 60%,
+      color-mix(in oklab, var(--surface) 50%, transparent) 68%,
+      color-mix(in oklab, var(--surface) 68%, transparent) 76%,
+      color-mix(in oklab, var(--surface) 84%, transparent) 84%,
+      color-mix(in oklab, var(--surface) 96%, transparent) 92%,
+      var(--surface) 100%
+    );
+  }
+  .has-image .page-head-inner {
+    padding-block-start: calc(var(--photo) - var(--header-space) - 5.5rem);
+  }
+  /* Breadcrumbs sit with the title, below the photograph. */
+  .has-image .page-head-inner > :global(.crumbs) {
+    margin-block-end: 0;
+    padding-block-end: 0.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .has-image .page-head-inner {
+      min-block-size: clamp(15rem, 9rem + 12vw, 22rem);
+      padding-block: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+    }
+    .has-image .page-head-inner > :global(.crumbs) {
+      margin-block-end: auto;
+      padding-block-end: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+    }
+    .page-head > :global(.hero-slides) {
+      inset: 0 0 0 auto;
+      inline-size: 62%;
+      block-size: auto;
+    }
+    .has-image::after {
+      inset: 0 0 0 auto;
+      inline-size: 62.1%;
+      block-size: auto;
+      background: linear-gradient(
+        to right,
+        var(--surface) 0%,
+        color-mix(in oklab, var(--surface) 92%, transparent) 14%,
+        color-mix(in oklab, var(--surface) 60%, transparent) 42%,
+        color-mix(in oklab, var(--surface) 18%, transparent) 72%,
+        transparent 100%
+      );
+    }
+  }
+
+  @media (forced-colors: active) {
+    .page-head {
+      border-block-end: 1px solid CanvasText;
+    }
+    .has-image::after {
+      display: none;
+    }
+  }
+</style>

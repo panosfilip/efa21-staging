@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import LegalPage from '../components/LegalPage.astro';
+
+// Cookies policy, verbatim from content/pages/privacy.md (cleaned by remark-clean-wix).
+// The old /privacy page also carried the terms of use: those are on /oroi-xrisis/.
+const entry = await getEntry('pages', 'privacy');
+if (!entry) throw new Error('content/pages/privacy.md is missing');
+const { Content, headings } = await render(entry);
+const index = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ id: h.slug, label: h.text, depth: h.depth }));
+---
+
+<LegalPage
+  title="Πολιτική απορρήτου"
+  description="Πώς ο δικτυακός τόπος της ΕΦΑ 21 χρησιμοποιεί τα cookies."
+  index={index}
+>
+  <Content />
+</LegalPage>
