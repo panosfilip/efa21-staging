@@ -56,7 +56,7 @@ under Ο κλάδος because its posts are reference law, not news.
 
 ## Open questions for the client
 
-- Production domain (`efa21.net`? `efa21.gr`?) and hosting.
+- ~~Production domain and hosting~~ — decided: `efa21.net` on Hostinger (see HISTORY.md).
 - Newsletter: where subscribers currently live and whether to keep it (the client
   decided against a contact form).
 - Can someone export the 21 attached PDFs/DOCX and the one unreachable post from Wix?

@@ -323,8 +323,25 @@
   and `bg-home.svg` (perspective grid) in the homepage white band.
 - Homepage white band instead gets a soft brand glow: indigo from the top
   right, lilac from the bottom left (radial gradients over white, no pattern).
+- Staging on GitHub Pages: repo `panosfilip/efa21-staging` (public), deployed by
+  `.github/workflows/pages.yml` on every push to `main`, at
+  https://panosfilip.github.io/efa21-staging/. The build sets `SITE` and
+  `BASE_PATH`; `scripts/rebase.mjs` then prefixes hand-written root links
+  (`/enimerosi/` → `/efa21-staging/enimerosi/`). Local dev and production are
+  unaffected.
+
+## 2026-11-29 — Production domain efa21.net on Hostinger
+
+- Production domain is `efa21.net` (registered at SiteGround until 2027-11-10);
+  `astro.config.mjs` now defaults `site` to `https://efa21.net`.
+- Hosting: Hostinger web hosting plan shared with the client account. The site
+  is deployed as a static archive (`npm run build`, zip `dist/`); `public/.htaccess` sets
+  `ErrorDocument 404 /404.html` for Apache.
+- Nameservers moved from SiteGround to Hostinger (`helios.dns-parking.com`,
+  `aster.dns-parking.com`). No @efa21.net mailboxes exist yet; the old
+  SiteGround MX records are gone with the switch.
 
 ## Next
 
 Client check of the items above; export attachments and the missing post from Wix;
-choose domain and hosting; Open Graph images and sitemap.xml.
+Open Graph images and sitemap.xml; email on efa21.net if needed.

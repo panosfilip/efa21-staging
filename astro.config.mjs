@@ -32,11 +32,11 @@ const postRedirects = Object.fromEntries(
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // TODO: replace with the production domain once it is decided.
+  // Production domain: efa21.net (hosted on Hostinger).
   // The staging build (GitHub Pages, .github/workflows/pages.yml) passes
   // SITE and BASE_PATH; scripts/rebase.mjs then prefixes the hand-written
   // root links. Local dev and the production build use neither.
-  site: process.env.SITE || 'https://efa21.gr',
+  site: process.env.SITE || 'https://efa21.net',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   redirects: { ...pageRedirects, ...postRedirects },
