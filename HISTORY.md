@@ -341,6 +341,19 @@
   `aster.dns-parking.com`). No @efa21.net mailboxes exist yet; the old
   SiteGround MX records are gone with the switch.
 
+## 2026-11-29 — CMS: headless WordPress with Secure Custom Fields
+
+- The client edits page copy and posts in WordPress at `cms.efa21.net`; the design
+  stays in this Astro project, edited from Claude Code. No GitHub in the loop
+  (rules out Pages CMS, Decap, Tina, Keystatic).
+- Astro moves to server mode on Hostinger (Node.js) and reads content from the WP
+  REST API, with a cache cleared by a webhook on save.
+- One third-party plugin: Secure Custom Fields (free fork of ACF). Free ACF lacks
+  the Repeater and Options Page (ACF PRO features). Field groups are defined in
+  code in our own must-use plugin, so forms and design change together.
+- Full plan: `ASTRO_TO_WP.md`. Not started; Phase 0 verifies Node.js on the plan
+  and that SCF's Repeater/Options Page are free.
+
 ## Next
 
 Client check of the items above; export attachments and the missing post from Wix;
